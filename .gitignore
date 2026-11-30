@@ -1,0 +1,39 @@
+# Lean / Lake
+.lake/
+*.olean
+*.ilean
+*.trace
+/lean/.lake/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Numerical / search runtime artefacts (not part of the source tree)
+*.npz
+logs/
+certs/
+cert/*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.idea/
+.vscode/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519

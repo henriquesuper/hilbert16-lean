@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "hilbert16-lean: a Lean 4 proof, checked by Lean's kernel, that H(2) ≥ 4"
+type: software
+authors:
+  - given-names: Ricky
+    family-names: Alves
+    orcid: "https://orcid.org/0009-0007-7221-1439"
+    email: "ricky@rickyalves.com"
+    affiliation: "Independent researcher"
+repository-code: "https://github.com/henriquesuper/hilbert16-lean"
+url: "https://rickyalves.com"
+license: Apache-2.0
+version: "1.0.0"
+abstract: >-
+  A Lean 4 proof, checked by Lean's kernel, of the known lower bound
+  H(2) >= 4 for the second part of Hilbert's 16th problem. The proof
+  exhibits four limit cycles of an explicit quadratic vector field,
+  taken from equations (10) and (13) of Yu and Zeng (arXiv:2002.09987),
+  using certified interval computations checked by the kernel with
+  decide +kernel. The final theorems use only the axioms propext,
+  Classical.choice and Quot.sound. The exported proof was accepted by
+  several external Lean kernel checkers and compared with a separately
+  written statement by Lean's Comparator. The definitions and the
+  final statements await qualified human review;
+  until then this is a computer-assisted proof under review. It is not
+  a proof that H(2) = 4. The proof and the checks were written by AI
+  agents under the author's direction (see AI_CONTRIBUTIONS.md).
+keywords:
+  - Hilbert's 16th problem
+  - Lean 4
+  - Formal verification
+  - Dynamical systems
+  - Limit cycles
+  - Certified numerics
+  - Ordinary differential equations
+  - Computer-assisted mathematics

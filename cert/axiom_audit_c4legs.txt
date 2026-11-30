@@ -1,0 +1,135 @@
+# #print axioms of the 133 top-level theorems (not _chk/_last) of cycle-4 legs 1 and 4-9; expected: only propext / Classical.choice / Quot.sound
+# cd lean && (echo 'import Hilbert16'; sed -n "s/^'\([^']*\)' .*/#print axioms \1/p" ../cert/axiom_audit_c4legs.txt) > /tmp/AuditC4Legs.lean && lake env lean /tmp/AuditC4Legs.lean   (frozen release tree, reference build of 2026-11-29 PST, Mac)
+'H16Num.c4L1B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1B_lastAll' does not depend on any axioms
+'H16Num.c4L1B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1B_above' does not depend on any axioms
+'H16Num.c4L1B_winOK' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L1EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1EH_lastAll' does not depend on any axioms
+'H16Num.c4L1EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1EH_above' does not depend on any axioms
+'H16Num.c4L1EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1EL_lastAll' does not depend on any axioms
+'H16Num.c4L1EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1EL_above' does not depend on any axioms
+'H16Num.c4L1D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L1D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L1D0_win' depends on axioms: [propext]
+'H16Num.c4L4B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4B_lastAll' does not depend on any axioms
+'H16Num.c4L4B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4B_above' does not depend on any axioms
+'H16Num.c4L4B_winOK' depends on axioms: [propext]
+'H16Num.c4L4B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L4EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4EH_lastAll' does not depend on any axioms
+'H16Num.c4L4EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4EH_above' does not depend on any axioms
+'H16Num.c4L4EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4EL_lastAll' does not depend on any axioms
+'H16Num.c4L4EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4EL_above' does not depend on any axioms
+'H16Num.c4L4D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L4D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L4D0_win' depends on axioms: [propext]
+'H16Num.c4L5B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5B_lastAll' does not depend on any axioms
+'H16Num.c4L5B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5B_above' does not depend on any axioms
+'H16Num.c4L5B_winOK' depends on axioms: [propext]
+'H16Num.c4L5B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L5EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5EH_lastAll' does not depend on any axioms
+'H16Num.c4L5EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5EH_above' does not depend on any axioms
+'H16Num.c4L5EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5EL_lastAll' does not depend on any axioms
+'H16Num.c4L5EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5EL_above' does not depend on any axioms
+'H16Num.c4L5D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L5D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L5D0_win' depends on axioms: [propext]
+'H16Num.c4L6B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6B_lastAll' does not depend on any axioms
+'H16Num.c4L6B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6B_above' does not depend on any axioms
+'H16Num.c4L6B_winOK' depends on axioms: [propext]
+'H16Num.c4L6B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L6EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6EH_lastAll' does not depend on any axioms
+'H16Num.c4L6EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6EH_above' does not depend on any axioms
+'H16Num.c4L6EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6EL_lastAll' does not depend on any axioms
+'H16Num.c4L6EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6EL_above' does not depend on any axioms
+'H16Num.c4L6D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L6D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L6D0_win' depends on axioms: [propext]
+'H16Num.c4L7B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7B_lastAll' does not depend on any axioms
+'H16Num.c4L7B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7B_above' does not depend on any axioms
+'H16Num.c4L7B_winOK' depends on axioms: [propext]
+'H16Num.c4L7B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L7EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7EH_lastAll' does not depend on any axioms
+'H16Num.c4L7EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7EH_above' does not depend on any axioms
+'H16Num.c4L7EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7EL_lastAll' does not depend on any axioms
+'H16Num.c4L7EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7EL_above' does not depend on any axioms
+'H16Num.c4L7D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L7D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L7D0_win' depends on axioms: [propext]
+'H16Num.c4L8B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8B_lastAll' does not depend on any axioms
+'H16Num.c4L8B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8B_above' does not depend on any axioms
+'H16Num.c4L8B_winOK' depends on axioms: [propext]
+'H16Num.c4L8B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L8EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8EH_lastAll' does not depend on any axioms
+'H16Num.c4L8EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8EH_above' does not depend on any axioms
+'H16Num.c4L8EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8EL_lastAll' does not depend on any axioms
+'H16Num.c4L8EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8EL_above' does not depend on any axioms
+'H16Num.c4L8D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L8D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L8D0_win' depends on axioms: [propext]
+'H16Num.c4L9B_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9B_lastAll' does not depend on any axioms
+'H16Num.c4L9B_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9B_above' does not depend on any axioms
+'H16Num.c4L9B_winOK' depends on axioms: [propext]
+'H16Num.c4L9B_tubeOK' depends on axioms: [propext]
+'H16Num.c4L9EH_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9EH_lastAll' does not depend on any axioms
+'H16Num.c4L9EH_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9EH_above' does not depend on any axioms
+'H16Num.c4L9EL_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9EL_lastAll' does not depend on any axioms
+'H16Num.c4L9EL_crossL' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9EL_above' does not depend on any axioms
+'H16Num.c4L9D0_check' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9D0_lastAll' depends on axioms: [propext]
+'H16Num.c4L9D0_crossStepChk' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9D0_winData' depends on axioms: [propext, Classical.choice]
+'H16Num.c4L9D0_win' depends on axioms: [propext]

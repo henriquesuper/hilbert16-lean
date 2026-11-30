@@ -1,0 +1,23 @@
+# cd lean && lake env lean ../cert/sanity_axiom_audit.lean   (frozen release tree, reference build of 2026-11-29 PST, Mac)
+'PlanarPolyVectorField.IsPeriodicOrbit.apply_add_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPolyVectorField.IsPeriodicOrbit.injOn_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPolyVectorField.IsPeriodicOrbit.toFun_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPolyVectorField.not_isPeriodicOrbit_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPolyVectorField.IsPeriodicOrbit.comp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarPolyVectorField.IsPeriodicOrbit.range_eq_of_inter_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PlanarPolyVectorField.IsLimitCycle.of_range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'linearCenter_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'linearCenter_isPeriodicOrbit_unitCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'linearCenter_isPeriodicOrbit_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'linearCenter_not_isLimitCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'linearCenter_numLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hilbertNumber_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hilbertNumber_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZengSystem_toFun_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZengSystem_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cubicOneCycle_toFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cubicOneCycle_limitCycleSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cubicOneCycle_numLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+# rc=0

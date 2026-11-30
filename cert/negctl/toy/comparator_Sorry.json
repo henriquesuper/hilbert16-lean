@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge.Toy",
+  "solution_module": "Solution.Sorry",
+  "theorem_names": ["toy_thm"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

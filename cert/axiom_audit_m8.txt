@@ -1,0 +1,24 @@
+# cd lean && lake env lean Hilbert16/AxiomAuditMain.lean   (frozen release tree, reference build of 2026-11-29 PST, Mac)
+'yuZeng_four_distinct_limitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZeng_numLimitCycles_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_le_hilbertNumber_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZengCertificate'_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC1_bracketCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC2_bracketCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC3_bracketCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC4_bracketCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC4_returnMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC4_returnMap_rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.yzC4_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H16Num.c4_bracketCert_of_legs_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BracketCert.exists_limitCycle_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZeng_four_distinct_limitCycles_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZeng_numLimitCycles_ge_four_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_le_hilbertNumber_two_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hilbertNumber_two_ge_four_of_yuZengCertificate'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'not_oldPoincareCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'not_oldShiPoincareCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# python3 cert/check_no_sorry.py --lean --tests   (same build, rc 0)
+lexical: 565 modules in the root import closure (with 2 test modules), 0 forbidden tokens
+NO-SORRY OK: 569 Hilbert16 modules, 45367 constants, only propext / Classical.choice / Quot.sound used directly

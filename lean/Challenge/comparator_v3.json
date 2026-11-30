@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge.YuZengChallengeV3",
+  "solution_module": "Hilbert16.YuZengFinal",
+  "theorem_names": [
+    "yuZeng_four_distinct_limitCycles",
+    "yuZeng_numLimitCycles_ge_four",
+    "four_le_hilbertNumber_two"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
