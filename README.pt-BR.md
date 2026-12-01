@@ -4,7 +4,7 @@
 
 **Uma prova em Lean 4, conferida pelo núcleo do Lean, de que H(2) ≥ 4**
 
-![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axiomas: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axiomas-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![verificadores externos: 7 aceitaram](https://img.shields.io/badge/verificadores%20externos-7%20aceitaram-brightgreen) ![revisão por especialista: pendente](https://img.shields.io/badge/revis%C3%A3o%20por%20especialista-pendente-orange) [![licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)](LICENSE)
+![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axiomas: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axiomas-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![verificadores externos: 7 aceitaram](https://img.shields.io/badge/verificadores%20externos-7%20aceitaram-brightgreen) ![revisão por especialista: pendente](https://img.shields.io/badge/revis%C3%A3o%20por%20especialista-pendente-orange) [![licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703213.svg)](https://doi.org/10.5281/zenodo.24703213)
 
 > [!IMPORTANT]
 > **É uma prova conferida por computador de uma cota inferior já conhecida.** Não é H(2) = 4, nem
@@ -305,6 +305,7 @@ inglês). A confiança no resultado depende das verificações acima, não de qu
 > [!NOTE]
 > Até a revisão humana ficar pronta, cite como prova assistida por computador **em revisão**, não
 > como resultado revisado por pares.
+> A versão arquivada, com os exports e as evidências das verificações, está no Zenodo: [10.5281/zenodo.24703213](https://doi.org/10.5281/zenodo.24703213).
 
 ## Como conferir por conta própria
 

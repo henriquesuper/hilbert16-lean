@@ -4,7 +4,7 @@
 
 **A Lean 4 proof, checked by Lean's kernel, that H(2) ≥ 4**
 
-![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axioms: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axioms-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![external checkers: 7 accepted](https://img.shields.io/badge/external%20checkers-7%20accepted-brightgreen) ![specialist review: pending](https://img.shields.io/badge/specialist%20review-pending-orange) [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axioms: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axioms-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![external checkers: 7 accepted](https://img.shields.io/badge/external%20checkers-7%20accepted-brightgreen) ![specialist review: pending](https://img.shields.io/badge/specialist%20review-pending-orange) [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703213.svg)](https://doi.org/10.5281/zenodo.24703213)
 
 > [!IMPORTANT]
 > **This is a computer-checked proof of a known lower bound.** It is not H(2) = 4, and it is not a
@@ -298,6 +298,7 @@ in the result rests on the checks above, not on who wrote the proof.
 > [!NOTE]
 > Until the human review is done, please cite this as a computer-assisted proof **under review**,
 > not as a peer-reviewed result.
+> The archived release, with the exports and the verification evidence, is on Zenodo: [10.5281/zenodo.24703213](https://doi.org/10.5281/zenodo.24703213).
 
 ## How to check it yourself
 

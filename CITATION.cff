@@ -12,6 +12,12 @@ repository-code: "https://github.com/henriquesuper/hilbert16-lean"
 url: "https://rickyalves.com"
 license: Apache-2.0
 version: "1.0.0"
+doi: 10.5281/zenodo.24703213
+date-released: "2026-11-30"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24703212
+    description: "Concept DOI (all versions)"
 abstract: >-
   A Lean 4 proof, checked by Lean's kernel, of the known lower bound
   H(2) >= 4 for the second part of Hilbert's 16th problem. The proof
