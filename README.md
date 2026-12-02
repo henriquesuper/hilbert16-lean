@@ -6,13 +6,22 @@
 
 ![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axioms: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axioms-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![external checkers: 7 accepted](https://img.shields.io/badge/external%20checkers-7%20accepted-brightgreen) ![specialist review: pending](https://img.shields.io/badge/specialist%20review-pending-orange) [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703213.svg)](https://doi.org/10.5281/zenodo.24703213)
 
+Here $H(n)$ is the Hilbert number: the largest number of limit cycles (isolated closed orbits)
+that a polynomial vector field in the plane of degree at most $n$ can have. The definition allows
+the value $\infty$. $H(2) \ge 4$ says that there is a quadratic field with at least four.
+
 > [!IMPORTANT]
 > **This is a computer-checked proof of a known lower bound.** It is not H(2) = 4, and it is not a
 > solution of Hilbert's 16th problem.
 
 The second part of Hilbert's 16th problem asks for the maximum number and relative position of
-the limit cycles of a planar polynomial vector field of degree n. H(n) is the supremum of the
-number of limit cycles over all fields of degree at most n. Until October 2026 it was not known
+the limit cycles of a planar polynomial vector field of degree n. The Hilbert number is
+
+```math
+H(n) = \sup \{\, \text{number of limit cycles of } F \;:\; F \text{ a planar polynomial vector field},\ \deg\, F \le n \,\} \in ℕ \cup \{\infty\}.
+```
+
+Until October 2026 it was not known
 whether H(2) is finite. On 6 October 2026 OpenAI released a manuscript (paper only, without Lean
 formalization) claiming that H(n) is finite for every n; as far as we know, it has not been
 independently verified. The lower bound H(2) ≥ 4 has been known since 1979–1980 (Chen and Wang;
@@ -96,7 +105,12 @@ the toy controls (`cert/negctl/toy/`) and the frozen sanity statements (`cert/sa
 
 **The system.** `yuZengSystem` is the quadratic field
 
-    ẋ = λx − y − 10x² + (5 + δ)xy + y²,   ẏ = x + x² + (−25 + 8ε − 9δ)xy
+```math
+\begin{aligned}
+\dot x &= \lambda x - y - 10x^2 + (5+\delta)\,xy + y^2,\\
+\dot y &= x + x^2 + (-25 + 8\varepsilon - 9\delta)\,xy,
+\end{aligned}
+```
 
 with δ = −1/10, ε = −1/1000 and λ = −1/50 000 000. The family and these parameter values are taken
 from eqs. (10) and (13) of Yu–Zeng (arXiv:2002.09987). Ricky Alves checked by hand on 2026-11-29

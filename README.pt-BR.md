@@ -6,13 +6,22 @@
 
 ![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axiomas: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axiomas-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![verificadores externos: 7 aceitaram](https://img.shields.io/badge/verificadores%20externos-7%20aceitaram-brightgreen) ![revisão por especialista: pendente](https://img.shields.io/badge/revis%C3%A3o%20por%20especialista-pendente-orange) [![licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703213.svg)](https://doi.org/10.5281/zenodo.24703213)
 
+Aqui, $H(n)$ é o número de Hilbert: o maior número de ciclos limite (órbitas fechadas isoladas)
+que um campo vetorial polinomial no plano de grau no máximo $n$ pode ter. A definição admite o
+valor $\infty$. $H(2) \ge 4$ diz que existe um campo quadrático com pelo menos quatro.
+
 > [!IMPORTANT]
 > **É uma prova conferida por computador de uma cota inferior já conhecida.** Não é H(2) = 4, nem
 > uma solução do 16º problema de Hilbert.
 
 A segunda parte do 16º problema de Hilbert pede o número máximo e a posição relativa dos ciclos
-limite de um campo vetorial polinomial plano de grau n. H(n) é o supremo do número de ciclos
-limite sobre todos os campos de grau no máximo n. Até outubro de 2026 não se sabia se H(2) é
+limite de um campo vetorial polinomial plano de grau n. O número de Hilbert é
+
+```math
+H(n) = \sup \{\, \text{número de ciclos limite de } F \;:\; F \text{ campo vetorial polinomial plano},\ \deg\, F \le n \,\} \in ℕ \cup \{\infty\}.
+```
+
+Até outubro de 2026 não se sabia se H(2) é
 finito. Em 6 de outubro de 2026 a OpenAI publicou um manuscrito (só o artigo, sem formalização em
 Lean) que afirma que H(n) é finito para todo n; até onde sabemos, ele não foi verificado de forma
 independente. A cota inferior H(2) ≥ 4 é conhecida desde 1979–1980 (Chen e Wang; Shi). Este
@@ -98,7 +107,12 @@ congelados (`cert/sanity_frozen/`).
 
 **O sistema.** `yuZengSystem` é o campo quadrático
 
-    ẋ = λx − y − 10x² + (5 + δ)xy + y²,   ẏ = x + x² + (−25 + 8ε − 9δ)xy
+```math
+\begin{aligned}
+\dot x &= \lambda x - y - 10x^2 + (5+\delta)\,xy + y^2,\\
+\dot y &= x + x^2 + (-25 + 8\varepsilon - 9\delta)\,xy,
+\end{aligned}
+```
 
 com δ = −1/10, ε = −1/1000 e λ = −1/50 000 000. A família e esses valores dos parâmetros vêm das
 eqs. (10) e (13) de Yu–Zeng (arXiv:2002.09987). Ricky Alves conferiu à mão, em 2026-11-29, que
