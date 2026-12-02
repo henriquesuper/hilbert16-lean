@@ -239,9 +239,9 @@ contiver esse teorema.
 | `#print axioms` dos 19 teoremas de sanidade (`cert/sanity_axiom_audit.lean`) | os módulos de sanidade | Mac | só `propext`, `Classical.choice`, `Quot.sound` (`cert/sanity_axiom_audit.txt`) |
 | `cert/check_no_sorry.py --lean --tests`: o fecho de importação da raiz, os testes negativos e os módulos de sanidade não têm `sorry`, `native_decide`, axioma extra, desligamento do núcleo nem metaprogramação; todo outro módulo versionado é listado e classificado | os fontes | Mac | OK |
 | testes negativos: certificados errados de propósito são rejeitados (`lean/Hilbert16/Tests/`) | a biblioteca | Mac | feitos: ciclos 1 a 3 (`NegativeC123`) e ciclo 4 (`NegativeC4`) |
-| `con-ron`, `con-leche` (`--verified`) | export final | Mac | **aceito**, 87 000 declarações |
-| `nanoda` (lista de axiomas imposta) | export final | Mac | **aceito**, rc 0, 88 981 declarações pela contagem dele |
-| `leanchecker`, `leanchecker-paranoid`, `lean4lean` (não conferem axiomas, então só valem junto com a auditoria de axiomas) | export final | Mac; `leanchecker` e `leanchecker-paranoid` também no Linux | **aceito**. No Mac o código de saída do `leanchecker-paranoid` não foi observado; a mensagem de sucesso ficou registrada. No Linux ele saiu com rc 0. |
+| `con-ron`, `con-leche` (`--verified`) | export final | Mac e Linux | **aceito**, 87 000 declarações. No Linux, o con-ron rodou sozinho com `--jobs=1`; o con-leche rodou numa máquina separada na nuvem, com o export baixado do Zenodo |
+| `nanoda` (lista de axiomas imposta) | export final | Mac e Linux | **aceito**, rc 0, 88 981 declarações pela contagem dele nas duas |
+| `leanchecker`, `leanchecker-paranoid`, `lean4lean` (não conferem axiomas, então só valem junto com a auditoria de axiomas) | export final | Mac e Linux | **aceito**. No Mac o código de saída do `leanchecker-paranoid` não foi observado; a mensagem de sucesso ficou registrada. No Linux ele saiu com rc 0. |
 | `lake check --from-export` com sandbox | export final | Linux | **aceito**, rc 0, `sandboxed=True` |
 | `con-ron`, `con-leche` (`--verified`) | export da solução | Mac | **aceito**, 87 006 declarações, rc 0 |
 | `nanoda` | export da solução | Mac | **aceito**, rc 0, 88 987 declarações pela contagem dele |
@@ -259,7 +259,8 @@ contiver esse teorema.
 Em resumo:
 - `four_le_hilbertNumber_two` foi aceito no export final por seis verificadores externos no Mac
   (`con-ron`, `con-leche`, `nanoda`, `leanchecker`, `leanchecker-paranoid`, `lean4lean`) e, no
-  Linux, pelo `lake check` com sandbox, pelo `leanchecker` e pelo `leanchecker-paranoid`.
+  Linux, pelo `lake check` com sandbox, pelo `leanchecker`, pelo `leanchecker-paranoid`, pelo
+  `lean4lean`, pelo `nanoda`, pelo `con-ron` e pelo `con-leche`.
 - Os três teoremas finais foram aceitos no export da solução pelo Comparator no Linux, contra os
   dois desafios, e por `con-ron`, `con-leche` e `nanoda` no Mac.
 - Os 19 teoremas de sanidade foram aceitos no export de sanidade por `nanoda` e `con-leche` no
@@ -313,8 +314,6 @@ inglês). A confiança no resultado depende das verificações acima, não de qu
 ## O que ainda está pendente
 
 - A revisão humana qualificada das definições, dos enunciados e do manuscrito.
-- Execuções adicionais na segunda plataforma, em andamento: `lean4lean`, `nanoda`, `con-leche` e
-  `con-ron` sobre o export final, no Linux. Não são necessárias para esta versão.
 
 > [!NOTE]
 > Até a revisão humana ficar pronta, cite como prova assistida por computador **em revisão**, não

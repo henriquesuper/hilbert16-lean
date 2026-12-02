@@ -236,9 +236,9 @@ Four exports were checked. A verdict counts for a theorem only on an export that
 | `#print axioms` of the 19 sanity theorems (`cert/sanity_axiom_audit.lean`) | the sanity modules | Mac | only `propext`, `Classical.choice`, `Quot.sound` (`cert/sanity_axiom_audit.txt`) |
 | `cert/check_no_sorry.py --lean --tests`: the root import closure, the negative tests and the sanity modules have no `sorry`, `native_decide`, extra axiom, kernel switch or metaprogramming; every other committed module is listed and classified | the sources | Mac | OK |
 | negative tests: deliberately wrong certificates are rejected (`lean/Hilbert16/Tests/`) | the library | Mac | done: cycles 1–3 (`NegativeC123`) and cycle 4 (`NegativeC4`) |
-| `con-ron`, `con-leche` (`--verified`) | final export | Mac | **accepted**, 87 000 declarations |
-| `nanoda` (axiom whitelist enforced) | final export | Mac | **accepted**, rc 0, 88 981 declarations by its own count |
-| `leanchecker`, `leanchecker-paranoid`, `lean4lean` (these do not check axioms, so they count only together with the axiom audit) | final export | Mac; `leanchecker` and `leanchecker-paranoid` also on Linux | **accepted**. On the Mac the exit status of `leanchecker-paranoid` was not observed; its success message was recorded. On Linux it exited with rc 0. |
+| `con-ron`, `con-leche` (`--verified`) | final export | Mac and Linux | **accepted**, 87 000 declarations. On Linux, con-ron ran alone with `--jobs=1`; con-leche ran on a separate cloud machine, on the export downloaded from Zenodo |
+| `nanoda` (axiom whitelist enforced) | final export | Mac and Linux | **accepted**, rc 0, 88 981 declarations by its own count on both |
+| `leanchecker`, `leanchecker-paranoid`, `lean4lean` (these do not check axioms, so they count only together with the axiom audit) | final export | Mac and Linux | **accepted**. On the Mac the exit status of `leanchecker-paranoid` was not observed; its success message was recorded. On Linux it exited with rc 0. |
 | sandboxed `lake check --from-export` | final export | Linux | **accepted**, rc 0, `sandboxed=True` |
 | `con-ron`, `con-leche` (`--verified`) | solution export | Mac | **accepted**, 87 006 declarations, rc 0 |
 | `nanoda` | solution export | Mac | **accepted**, rc 0, 88 987 declarations by its own count |
@@ -256,7 +256,8 @@ Four exports were checked. A verdict counts for a theorem only on an export that
 In summary:
 - `four_le_hilbertNumber_two` was accepted on the final export by six external checkers on the
   Mac (`con-ron`, `con-leche`, `nanoda`, `leanchecker`, `leanchecker-paranoid`, `lean4lean`),
-  and on Linux by sandboxed `lake check`, `leanchecker` and `leanchecker-paranoid`.
+  and on Linux by sandboxed `lake check`, `leanchecker`, `leanchecker-paranoid`, `lean4lean`,
+  `nanoda`, `con-ron` and `con-leche`.
 - All three final theorems were accepted on the solution export by Comparator on Linux, against
   both challenges, and by `con-ron`, `con-leche` and `nanoda` on the Mac.
 - The 19 sanity theorems were accepted on the sanity export by `nanoda` and `con-leche` on the Mac.
@@ -306,8 +307,6 @@ in the result rests on the checks above, not on who wrote the proof.
 ## What is still pending
 
 - Qualified human review of the definitions and the statements, and of the manuscript.
-- Additional runs on the second platform, in progress: `lean4lean`, `nanoda`, `con-leche` and
-  `con-ron` on the final export, on Linux. They are not required for this release.
 
 > [!NOTE]
 > Until the human review is done, please cite this as a computer-assisted proof **under review**,
