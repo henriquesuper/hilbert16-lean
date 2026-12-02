@@ -5,13 +5,16 @@ was run, on which file, with which tool, the command, and the result. Values tha
 notes do not record are marked **[not recorded]**.
 
 Conventions:
-- Times are Pacific Time (PST), on 2026-11-24 to 2026-11-29.
+- Times are Pacific Time (PST), on 2026-11-24 to 2026-12-02.
 - `$TC` is the toolchain directory `leanprover--lean4---v4.37.0-rc1` under the elan home, and
   `$TC/bin/X` is a binary shipped with it.
 - `EXPORT.ndjson` stands for the export named in each section.
 - "Mac" is macOS 27.2.1 on Apple Silicon (arm64, 14 cores, 36 GB).
 - "Linux" is a Debian 13 virtual machine (x86-64, Intel Xeon, 8 cores, 15.6 GB, no swap). The host
   paused and restored this VM many times, so every Linux wall time includes VM pauses.
+- "Linux (cloud)" is a Google Cloud c3-highmem-8 virtual machine (8 vCPUs, 64 GB, no swap),
+  Ubuntu 24.04.5 LTS, glibc 2.39, used for the `con-leche` run in section 7 and the archive check
+  in section 2.
 - Peak memory is the maximum resident set size reported by `/usr/bin/time` (`-l` on the Mac, `-v`
   on Linux), unless stated otherwise.
 
@@ -102,6 +105,15 @@ of cycle-4 corollaries was added. Between the two trees:
 The closure of `four_le_hilbertNumber_two` is the same in both, up to that docstring line, which is
 why the exports are byte-identical. The builds share the toolchain and the Mathlib cache. This is
 reproduction across platforms, not an independent implementation.
+
+**Check of the public archive.** On 2026-12-02, `final.ndjson.gz` and `SHA256SUMS.txt` were
+downloaded from the Zenodo record 10.5281/zenodo.24703213 on the clean "Linux (cloud)" machine.
+- `SHA256SUMS.txt` was identical to the local one
+  (`7908e69c9ff170bcdda8f6751dc6d5d45dc3e4463d5080e762139b1579dea6e7`).
+- `final.ndjson.gz` (61 833 079 bytes) passed `sha256sum -c`
+  (`18a69063290f83d68a98d07424eaf88fb9067c1f44f9e004d2ab410e3525cb4a`).
+- The uncompressed export (392 068 407 bytes) has SHA-256
+  `521275ddfb85679da3ddd30a233daf8f59220c2f9e1d705f4737a80efec424e9`.
 
 ## 3. Builds
 
@@ -309,13 +321,19 @@ LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 $TC/bin/leanchecker --from-export EXPORT.
 
 ## 7. Checkers on the final export (Linux)
 
-Export `521275dd…24e9`, from the Linux clean build. One thread; `--verified` where the flag applies.
+Export `521275dd…24e9`, from the Linux clean build, except for `con-leche`, which ran on the
+export downloaded from Zenodo (section 2). One thread, except for `con-leche` (`--jobs=8` on
+"Linux (cloud)"); `--verified` where the flag applies.
 
 | checker | verdict | rc | wall | peak memory |
 |---|---|---|---|---|
 | `lake check --from-export EXPORT.ndjson` (bwrap sandbox, not `--paranoid`) | **accepted**: `judgement: accepted`, `sandboxed=True`, kernel "Lean default" success, "Uses axioms: propext, Classical.choice, Quot.sound" | 0 | 12:49:14 | 773 MB for the wrapper; the checker inside the sandbox **[not recorded]** (about 1.4 GB by observation) |
 | `leanchecker-paranoid --from-export` | **accepted**: "Lean default kernel accepts the solution" | 0 | 63 141 s | 2 352 MB |
 | `leanchecker --from-export` | **accepted**: "Lean default kernel accepts the solution" | 0 | 115 672 s | 2 002 MB |
+| `lean4lean --import` | **accepted**: "checked 86997 declarations"; 86 997 declarations | 0 | 85 663 s | 1 918 MB |
+| `nanoda` (axiom whitelist enforced, `num_threads` 1) | **accepted**: "Checked 88981 declarations with no typechecker errors, 1 pretty printer errors: [ "Unable to print axioms", ]"; 88 981 declarations | 0 | 61 111 s | 1 860 MB |
+| `con-ron --verified --jobs=1 --progress=1%`, alone on the machine | **accepted**: "con-ron: accepted 87000 declarations (--verified)"; 87 000 declarations | 0 | 27 105 s | 1 873 MB |
+| `con-leche --verified --jobs=8`, on "Linux (cloud)" | **accepted**: "con-leche: accepted 87000 declarations (--verified)"; 87 000 declarations. The output file is byte-identical to the Mac run's (SHA-256 `06304a6e5e2ce8f964a47a1119078875e5fed71e2697fde73d6df5f36cb13dfb`) | 0 | 1:39:12 (5 952 s) | 9 632 216 kB (9.19 GiB) |
 
 Interruptions:
 - The first `leanchecker` run was killed by the runner's memory guard (free memory under 1500 MB
@@ -323,9 +341,10 @@ Interruptions:
   table is a separate, later run.
 - That second `leanchecker` run was paused on purpose (`SIGSTOP`) from 2026-11-27 02:24 to 18:58,
   while the Comparator ran, and then resumed. Its wall time includes that pause.
-- The remaining Linux checkers on this export (`lean4lean`, `nanoda`, `con-leche`, `con-ron`) are
-  in progress. Their runner was paused while the Comparator runs were going, and resumed after the
-  last one. They are additional runs, not required for this release.
+- On the Debian VM, two earlier `con-leche` runs (stopped after 47 002 s and 3 486 s) and one
+  earlier `con-ron` run (stopped after 359 s), all with `--jobs=1`, were stopped by the runner's
+  memory guard (`MemAvailable` under 512 MB) and gave no verdict. `con-ron` then passed alone
+  with `--jobs=1` (the row in the table). `con-leche` passed on "Linux (cloud)".
 
 ## 8. Checkers on the solution export
 
@@ -603,7 +622,5 @@ axioms. Both checkers ran alone, with 8 jobs.
 
 ## 16. What is still pending
 
-- On Linux, `lean4lean`, `nanoda`, `con-leche` and `con-ron` on the final export, in progress.
-  These are additional runs, not required for this release.
 - Qualified human review of the definitions and the final statements. None of the checks above
   shows that the definitions in `Basic.lean` mean what the mathematical literature means.
