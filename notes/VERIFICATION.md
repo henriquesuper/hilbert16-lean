@@ -5,7 +5,8 @@ was run, on which file, with which tool, the command, and the result. Values tha
 notes do not record are marked **[not recorded]**.
 
 Conventions:
-- Times are Pacific Time (PST), on 2026-11-24 to 2026-12-02.
+- Times are Pacific Time (PST), on 2026-11-24 to 2026-12-02 (sections 1 to 16) and on 2026-12-04
+  to 2026-12-08 (section 17).
 - `$TC` is the toolchain directory `leanprover--lean4---v4.37.0-rc1` under the elan home, and
   `$TC/bin/X` is a binary shipped with it.
 - `EXPORT.ndjson` stands for the export named in each section.
@@ -624,3 +625,161 @@ axioms. Both checkers ran alone, with 8 jobs.
 
 - Qualified human review of the definitions and the final statements. None of the checks above
   shows that the definitions in `Basic.lean` mean what the mathematical literature means.
+- Qualified human review of the other definitions of a limit cycle in `lean/Hilbert16/Robust/`
+  (section 17).
+
+## 17. v1.1.0: the robust export
+
+Version 1.1.0 adds 23 modules, all outside the closure of `four_le_hilbertNumber_two`:
+- 18 in `lean/Hilbert16/Robust/`: the bound under three other definitions of a limit cycle
+  (OpenAI's, Perko's, and isolation from every periodic orbit that meets a neighbourhood);
+- 5 in `lean/Hilbert16/Sanity/`: the same-period control, the orbit controls and three files of
+  mutants.
+
+They are imported by a second root, `lean/Hilbert16Robust.lean`, in a second library
+`Hilbert16Robust` (`allowNonModules = true`). Both libraries are default targets of
+`lean/lakefile.toml`; nothing else in it changed. `lean/Hilbert16.lean` does not import the new
+modules.
+
+**Build (Mac, 2026-12-04).**
+- Procedure: `lean/.lake/build` was deleted, and Mathlib was kept. Then `nice -n 10 lake build`
+  (both default targets) ran under a memory guard that kills the build when available memory falls
+  under 1500 MB.
+- First segment: the guard stopped the build after 636 s, at 1 189 MB available, with 14 `lean`
+  processes of about 2.7 GB each running. The build was resumed with `LEAN_NUM_THREADS=6`, which
+  kept at most 6 `lean` processes; finished modules were not rebuilt.
+- Result: rc 0, "Build completed successfully (8385 jobs)", after 3 270 s in the second segment, so
+  3 906 s (1 h 05 min) of build time in all. Peak memory 3.88 GB, from `time -l` of the second
+  segment.
+- Scope: 590 modules, the two roots and 588 modules under `lean/Hilbert16/`. The seven
+  `AxiomAudit*` files and the three modules that neither root imports (the two negative tests and
+  `Sanity/YuZengExplicit`) are not default targets.
+- Warnings: the same 15 556 warnings in the same 507 modules of `Hilbert16` as in the build logs of
+  the same tree before the clean build. The 23 new modules and `Hilbert16Robust` have no warning.
+
+**Build (Linux).** GrokBot built the tree before the fix of `cert/check_no_sorry.py` (below) from
+scratch with the build script of section 3.
+- 599 modules, each with rc 0. Wall 52 h 45 min at 28% CPU, which includes VM pauses. Peak 4.13 GiB.
+- The script then returned rc 1, only because `cert/check_no_sorry.py` did not yet classify the 18
+  `Robust` modules. On the tree with the fix (GrokBot, 2026-12-08),
+  `python3 cert/check_no_sorry.py --lean --tests` gave rc 0, "NO-SORRY OK: 592 Hilbert16 modules,
+  45619 constants, only propext / Classical.choice / Quot.sound used directly" (the same line as on
+  the Mac), in 0:47.94, peak 2.85 GB, with no unclassified module.
+- `lake build Hilbert16Robust`: rc 0, 33.5 s, the root file only.
+
+**Regression: the final export.** On the Mac, `four_le_hilbertNumber_two` was re-exported from this
+build with the command of section 2: rc 0, 20.8 s, peak 3.99 GB, no `PANIC`. The file has
+392 068 407 bytes, 7 360 840 lines and SHA-256
+`521275ddfb85679da3ddd30a233daf8f59220c2f9e1d705f4737a80efec424e9`, byte-identical to the export of
+section 2, with the same declaration counts. The Linux build gave the same file (same SHA-256 and
+size, 87 000 declarations).
+
+**`cert/check_new_modules.sh`.** It compiles each of the 23 modules with the project options and
+`-DwarningAsError=true`, one `lake env lean` per module, in dependency order, and checks that order
+first. A module passes only if `lean` exits 0, prints nothing on stderr, and prints on stdout only
+`#print axioms` results and the `linter.hashCommand` notice. On the clean build: "ALL 23 OK", rc 0,
+48 s, each module in 1 to 4 s. Control: an unused variable added to `Sanity/Mutants/Count.lean`
+gave FAIL and rc 1; the file was then restored to its SHA-256.
+
+**Axiom audit.** `lake env lean ../cert/robust_axiom_audit.lean`, with 26 `#print axioms`: rc 0,
+2 s. All 26 theorems, those listed in `cert/robust_names.txt`, depend on exactly `propext`,
+`Classical.choice` and `Quot.sound` (`cert/robust_axiom_audit.txt`).
+
+**Frozen statements.** `python3 cert/check_robust_frozen.py` compares seven files with the frozen
+copies in `cert/robust_frozen/`, whose SHA-256s are in `cert/robust_frozen/SHA256SUMS`.
+- The two target files, `Robust/PerkoLimitCycles.lean` and `Robust/MeetsLimitCycles.lean`, were
+  fixed before their proofs and contain definitions and statements only. They must be
+  byte-identical to the frozen copies.
+- The five control and mutant files are first stripped with the `strip` function of
+  `cert/check_sanity_frozen.py`, loaded from its source. One change is made outside that code: the
+  ` :=` of every line that starts with `let` is masked, so that a statement containing `let` is not
+  cut.
+- Result: all seven IDENTICAL, rc 0. `python3 cert/check_sanity_frozen.py`, unchanged: all three
+  v1.0 files IDENTICAL, rc 0. Control: a statement changed in a scratch copy of the tree gave
+  DIFFERS and rc 1.
+
+**`cert/check_no_sorry.py`.** It now classifies the modules `Hilbert16.Robust.*` as imported by
+`Hilbert16Robust` and checks them as proved, like the sanity modules: any forbidden or
+metaprogramming token in them is an error, and `--lean` imports them in the logical check. Before
+this fix, `--lean --tests` gave rc 1, with the 18 `Robust` modules unclassified. On the v1.1.0 tree
+(Mac, 2026-12-08):
+
+| mode | modules (lexical) | logical check | rc | wall, peak |
+|---|---|---|---|---|
+| plain | 563 | | 0 | 2.1 s |
+| `--lean` | 563 | "NO-SORRY OK: 590 Hilbert16 modules, 45547 constants" | 0 | 20.6 s, 2.33 GB |
+| `--tests` | 565 (with 2 test modules) | | 0 | 2.1 s |
+| `--tests --lean` | 565 (with 2 test modules) | "NO-SORRY OK: 592 Hilbert16 modules, 45619 constants" | 0 | 4.7 s, 2.33 GB |
+
+Every mode found 0 forbidden tokens, 0 kernel-switch or metaprogramming tokens, and no unclassified
+module. Control: a `sorry` added to `Robust/MeetsImpliesContains.lean` gave "tokens sorry (NOT
+EXPECTED): ERROR" and rc 1; the file was then restored to its SHA-256.
+
+**The robust export.** On the Mac, in `lean/` under bash:
+
+```bash
+lake env leanexport Hilbert16Robust -- $(cat ../cert/robust_names.txt) > robust.ndjson
+```
+
+- rc 0, 14.1 s, peak 4.01 GB, no `PANIC`.
+- 399 079 173 bytes, 7 496 891 lines, SHA-256
+  `fb69941fbc1b3ebfd52ebaeb29036f49bf00ee7d6595e704f55e8c233f1f4747`.
+- 87 639 declarations: 63 040 thm, 23 642 def, 948 inductive, 4 quot, 2 opaque, 3 axiom.
+- `cert/ndjson_axioms.py --allow propext,Classical.choice,Quot.sound`: exactly these three axioms,
+  rc 0.
+- All 26 names are present, as `thm`; `four_le_hilbertNumber_two` is not in this closure.
+- The Linux build gave the same file (same SHA-256 and size, 87 639 declarations).
+
+**Checkers (Mac), 2026-12-06 18:30 to 2026-12-07 02:11.** The commands and the `nanoda.json`
+configuration are those of section 6, on the robust export. Its SHA-256 was re-checked before each
+run, and the nine binaries matched section 1. Unlike section 6, the exit status of every run,
+including `leanchecker-paranoid`, was recorded by the runner.
+
+The runs were also concurrent, in two lanes:
+- lane A: `leanchecker`, `leanchecker-paranoid` and `lean4lean`, all three started together;
+- lane B: `con-ron`, `con-leche` and `nanoda`, one after another, while lane A ran.
+
+Every run was at `nice -n 10`, under a memory guard (kill under 1500 MB available). The guard never
+fired; the lowest available memory was 6 093 MB. Because of the concurrency, **the wall times are
+not comparable with those of section 6**; they were from 16% to 46% longer.
+
+| checker | verdict and output | rc | count | wall | peak memory | start, end |
+|---|---|---|---|---|---|---|
+| `con-ron` | **accepted**: "con-ron: accepted 87639 declarations (--verified)" | 0 | 87 639 | 1 781 s | 10.02 GB | 18:30:46, 19:00:34 |
+| `con-leche` | **accepted**: "con-leche: accepted 87639 declarations (--verified)" | 0 | 87 639 | 3 536 s | 10.32 GB | 19:00:32, 19:59:29 |
+| `nanoda` | **accepted**: "Checked 89628 declarations with no typechecker errors, 1 pretty printer errors: [ "Unable to print axioms", ]" | 0 | 89 628 | 15 199 s | 7.17 GB | 19:59:31, 00:12:52 |
+| `leanchecker` | **accepted**: "Lean default kernel accepts the solution" | 0 | **[not printed]** | 22 347 s | 2.02 GB | 18:30:44, 00:43:17 |
+| `leanchecker-paranoid` | **accepted**: "Lean default kernel accepts the solution" | 0 | **[not printed]** | 25 227 s | 2.40 GB | 18:30:45, 01:31:16 |
+| `lean4lean` | **accepted**: "checked 87636 declarations" | 0 | 87 636 | 27 617 s | 2.06 GB | 18:30:46, 02:11:05 |
+
+- Every run received 0 signals.
+- The counts differ from the 87 639 export records as in section 6: `lean4lean` counts the four
+  `Quot` records as one, and `nanoda` also counts constructors and recursors.
+- The `nanoda` line is the same pretty-printer message as in section 6, not a type-checking error.
+- The end times are those logged by the runner, a few seconds after each process ended. The runner
+  logged the start of `con-leche` (19:00:32) before the end of `con-ron` (19:00:34), but by its wall
+  time `con-ron` ended at about 19:00:27, so the two did not overlap.
+
+**Checker (Linux).** The `lake check` of section 7, run by GrokBot on the robust export of the Linux
+build:
+
+| checker | verdict | rc | wall | peak memory |
+|---|---|---|---|---|
+| `lake check --from-export EXPORT.ndjson` (bwrap sandbox, not `--paranoid`) | **accepted**: `judgement: accepted`, `sandboxed=True`, kernel "Lean default" success, "Uses axioms: propext, Classical.choice, Quot.sound"; stderr empty | 0 | 25:51:56 (2026-12-06 18:15 to 2026-12-07 20:07) | 2.05 GB for `leanchecker` |
+
+Interruptions:
+- A first attempt at 18:11 failed before the kernel ran (rc 1 in 16 s), because bwrap could not
+  create `/run/user`. GrokBot created that empty directory and reran the same command.
+- During the run the VM's free memory fell to 56 MB, at 15:59 on 2026-12-07. No process was killed.
+
+**Controls.** The controls of section 5 were not repeated: the binaries are the same, so they apply
+as recorded there. As there, `leanchecker`, `leanchecker-paranoid` and `lean4lean` count only
+together with the axiom audit and the content check of the same export (above). `nanoda`,
+`con-leche`, `con-ron` and `lake check` check the axioms themselves.
+
+**What is not covered.**
+- No Comparator challenge was written for the new statements, by decision. The two target files
+  were frozen before their proofs, but no separately written challenge pins them.
+- On Linux, only `lake check` ran on the robust export; the other six checkers ran on the Mac only.
+- None of these checks shows that the new definitions mean what the literature means; they await
+  the same qualified review as `Basic.lean` (section 16).

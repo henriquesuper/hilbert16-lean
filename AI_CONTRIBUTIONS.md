@@ -48,6 +48,7 @@ rather than guess.
 | GrokBot | not disclosed by the agent | desktop assistant on a Linux virtual machine; it pushes through a cloud coding agent |
 | Claude Code | Claude Opus 5.5 (commit trailers) | Mac (Apple Silicon, 36 GB) |
 | ChatGPT | GPT-6.2 Astra High | chat, with read access to the repository |
+| ChatGPT ("Dot") | not disclosed by the agent | chat; the v1.1.0 Lean files were delivered as text through Ricky |
 | Gemini | Gemini 4 Neon High | chat, with a clone of the repository |
 | Claude ("the Orchestrator") | Claude Opus 5.5 in the sessions whose commits record it; earlier sessions not recorded | chat, with repository access |
 | Claude Code, reviewer sessions | Claude Fable 5.2 (commit trailers) | Mac |
@@ -162,7 +163,8 @@ Verification on the Mac:
 
 ### ChatGPT (GPT-6.2 Astra High)
 
-- Wrote no part of the proof, definitions, generators or data. Ran no Lean code and no checker.
+- Wrote no part of the v1.0 proof, definitions, generators or data. In v1.1.0, wrote every new
+  Lean file (see the next section).
 - Proposed the first publication plan, reviewed venue, preprint and AI-use policies, and
   contributed to the private publication planning and site copy.
 - Explained from the checkers' sources why their declaration counts differ, and described the
@@ -223,6 +225,45 @@ checked this project for vacuous statements and for definitions that do not mean
 - Gemini's first note contained errors that the others caught and Gemini retracted. The
   Orchestrator's cross-check also contained errors that the others caught and it corrected.
 - GrokBot deliberately did not read `YuZengFinal.lean`, being the challenge author.
+
+## Changes in v1.1.0
+
+The 23 new Lean files (`lean/Hilbert16/Robust/` and the new files in `lean/Hilbert16/Sanity/`) were
+written by ChatGPT, in a conversation Ricky calls "Dot". They were produced in stages, in this
+order:
+- each target statement was fixed in a file of definitions only, before its proof;
+- each delivery was sent as text through Ricky;
+- each file was reviewed by the Orchestrator, then saved and compiled by Claude Code.
+
+Dot pushed nothing. Its own reports of successful compilation were not relied on.
+- **ChatGPT ("Dot"):**
+  - wrote the statements and proofs;
+  - proposed the mutation controls;
+  - wrote the feasibility assessments that preceded the larger tasks.
+- **Claude Code (Claude Opus 5.5):**
+  - saved each file byte for byte;
+  - compiled it with the project's options, warnings as errors;
+  - checked axioms, line lengths, forbidden constructions and unchanged files;
+  - committed on a private branch;
+  - integrated the build, rebuilt and re-exported, fixed `check_no_sorry.py` for the new modules,
+    and ran the six Mac checkers.
+- **GrokBot:** ran the Linux clean build, reproduced both exports, and ran the sandboxed
+  `lake check` on its own VM.
+- **The Orchestrator:**
+  - proposed each task and its target statement;
+  - checked each statement against its source (the OpenAI challenge file at a pinned commit; Perko;
+    Dumortier, Llibre and Artés);
+  - checked every certificate number and every declaration name used against the repository and the
+    pinned Mathlib;
+  - re-checked each commit and hash from the repository;
+  - wrote the mutation study table.
+- **Gemini and GrokBot:**
+  - reported textbook definitions and related work (mutation testing in other proof assistants);
+  - their reports were checked against primary sources before use.
+- **Ricky Alves:**
+  - chose the tasks and their order;
+  - read the definition and Propositions 1.21–1.22 of Dumortier, Llibre and Artés in the original
+    pages himself.
 
 ## What the agents did not do
 

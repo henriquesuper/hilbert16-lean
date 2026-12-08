@@ -46,6 +46,7 @@ Alguns comentários do código-fonte citam notas de trabalho que não fazem part
 | Afirmação | Evidência | Limites |
 |---|---|---|
 | `4 ≤ HilbertNumber 2`, sem `sorry` e sem axioma além de `propext`, `Classical.choice` e `Quot.sound` | O núcleo do Lean; sete verificadores externos aceitaram o export final; o Comparator achou os enunciados iguais aos de um desafio escrito à parte | Uma cota inferior já conhecida, não H(2) = 4; as definições e os enunciados finais aguardam revisão humana qualificada; o desafio não é totalmente independente da prova |
+| A mesma cota inferior por outras três definições de ciclo limite: a da OpenAI (equivalente para qualquer campo), a do Perko (α- ou ω-limite de outra trajetória) e o isolamento em relação a toda órbita periódica que toca uma vizinhança | Kernel do Lean; os sete verificadores externos aceitaram o export robusto (Mac e Linux) | Essas definições também estão neste repositório e aguardam a mesma revisão; não há desafio do Comparator para elas |
 
 ```mermaid
 flowchart TD
@@ -148,6 +149,37 @@ Eles testam algumas propriedades das definições, não todas. Os enunciados de 
 redigidos pelo Fable (Claude Fable 5.2, um revisor de IA), que não escreveu nem as definições nem
 a prova.
 
+**Outras definições de ciclo limite** (`lean/Hilbert16/Robust/`, novo na v1.1.0). Os livros definem
+ciclo limite de mais de um jeito. A cota também vale por cada uma das definições abaixo, com os
+mesmos três axiomas:
+- O desafio QuinticLienard da OpenAI (openai/math, commit `3344da5`). O conjunto dos ciclos limite
+  e a contagem são os mesmos que os nossos, para qualquer campo polinomial no plano
+  (`OpenAIDefinitionEquivalence.limitCycleSet_eq`, `numLimitCycles_eq`).
+- Perko, *Differential Equations and Dynamical Systems*, 3ª ed., §3.3, Definição 2: uma órbita
+  periódica que é o conjunto α- ou ω-limite de outra trajetória. Os ciclos 1 e 3 são α-limites, e
+  os ciclos 2 e 4 são ω-limites (`yuZengFourPerkoCycles`, `four_le_numPerkoLimitCycles`).
+- Isolamento em relação a toda órbita periódica que *toca* uma vizinhança, e não só às que cabem
+  nela. A direção fácil vale para qualquer campo (`MeetsImpliesContains.isLimitCycle_of_meets`), e
+  as duas direções valem para os quatro ciclos (`yuZengFourMeetsCycles`,
+  `four_le_numMeetsLimitCycles`). Para todo campo C¹ no plano, a recíproca segue da Proposição 1.22
+  de Dumortier, Llibre e Artés (2006); essa recíproca geral não está formalizada.
+
+Os enunciados-alvo da definição do Perko e da forma "toca" foram fixados em arquivos separados
+antes das provas e estão congelados em `cert/robust_frozen/`.
+
+**Controles e mutantes** (`lean/Hilbert16/Sanity/`, novo na v1.1.0). Estes arquivos testam se os
+teoremas de sanidade pegariam erros plausíveis nas definições:
+- **Oito mutantes:** cada um muda exatamente uma cláusula, e um teorema mostra que um enunciado de
+  sanidade fica falso com ela.
+- **Um controle de mesmo período,** que fecha a lacuna apontada na v1.0: um isolamento restrito a
+  órbitas de mesmo período.
+- **Um ralo e um círculo atrator,** que testam a cláusula de retorno primitivo e a contagem por
+  imagem.
+
+Três erros plausíveis não são pegos por nenhum teste: contar um conjunto infinito como zero, contar
+só campos de grau exatamente n e mudar a convenção de grau. Nenhum deles consegue tornar
+demonstrável uma cota inferior falsa.
+
 **Como a prova funciona.** A prova se organiza em torno de `YuZengCertificate'`
 (`lean/Hilbert16/YuZengTarget.lean`). Ele pede quatro aplicações de Poincaré locais na janela
 `{0} × (0, 1)`. Os quatro intervalos são intervalos da coordenada `y` nessa janela:
@@ -199,7 +231,7 @@ ideia deles, com uma prova independente.
 
 ## O que foi verificado, e por quem
 
-Foram verificados quatro exports. O veredito de um verificador só vale para um teorema se o export
+Foram verificados cinco exports. O veredito de um verificador só vale para um teorema se o export
 contiver esse teorema.
 - **Export final:** o fecho só de `four_le_hilbertNumber_two` (`leanexport`, NDJSON 3.1.0):
   - 392 068 407 bytes e 87 000 declarações;
@@ -228,6 +260,16 @@ contiver esse teorema.
   `H16Num.yzC4_fixedPoint`:
   - 61 117 declarações;
   - SHA-256 `881dbfd40ea13283badd0bc1db08ad4ca608016f79635a009ef46cf811f9b808`.
+- **O export robusto** é o fecho dos 26 teoremas listados em `cert/robust_names.txt`: os resultados
+  pelas outras definições, os controles e os mutantes.
+  - Tamanho e hash: 399 079 173 bytes, 87 639 declarações, SHA-256
+    `fb69941fbc1b3ebfd52ebaeb29036f49bf00ee7d6595e704f55e8c233f1f4747`. Os builds limpos no Mac e
+    no Linux o produziram idêntico, byte a byte.
+  - Veredictos: os sete verificadores externos o aceitaram. Seis rodaram no Mac; o `lake check` em
+    sandbox rodou no Linux. Os detalhes estão no registro de verificação, §17.
+
+  O export principal não mudou. Ele foi reconstruído para a v1.1.0 e saiu idêntico, byte a byte
+  (`521275dd…24e9`).
 
 <details>
 <summary>Todas as verificações: ferramenta, export, plataforma e resultado</summary>
@@ -301,8 +343,10 @@ Detalhes de cada execução: [registro de verificação](notes/VERIFICATION.md) 
 >     responsável pelo projeto.
 > - **O Comparator fixa enunciados e coeficientes, mas não mostra que as definições de `Basic.lean`
 >   significam o que deveriam.**
-> - **Os teoremas de sanidade também não resolvem isso.** Nenhum teste pega, por exemplo, um
->   isolamento restrito a órbitas de mesmo período.
+> - **Os teoremas de sanidade e os testes de mutação também não resolvem isso.** Eles testam
+>   propriedades escolhidas e erros escolhidos. Os resultados em `lean/Hilbert16/Robust/` mostram
+>   que a cota vale por outras três definições comuns. Nenhuma dessas definições foi revista por um
+>   especialista também.
 > - **As definições e os enunciados aguardam revisão humana qualificada.**
 > - **É uma prova conferida por computador de uma cota inferior já conhecida.** Não é H(2) = 4, nem
 >   uma solução do 16º problema de Hilbert.

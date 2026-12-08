@@ -45,6 +45,7 @@ Some source comments refer to working notes that are not part of this release.
 | Claim | Evidence | Limits |
 |---|---|---|
 | `4 ≤ HilbertNumber 2`, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound` | Lean's kernel; seven external checkers accepted the final export; Comparator found the statements equal to those of a separately written challenge | A known lower bound, not H(2) = 4; the definitions and final statements await qualified human review; the challenge is not fully independent of the proof |
+| The same lower bound under three other definitions of a limit cycle: OpenAI's (equivalent for every field), Perko's (an α- or ω-limit of another trajectory), and isolation from every periodic orbit that meets a neighbourhood | Lean's kernel; all seven external checkers accepted the robust export (Mac and Linux) | These definitions are in this repository too, and await the same review; there is no Comparator challenge for them |
 
 ```mermaid
 flowchart TD
@@ -145,6 +146,37 @@ They test some properties of the definitions, not all of them. The sanity statem
 drafted by Fable (Claude Fable 5.2, an AI reviewer), which wrote neither the definitions nor the
 proof.
 
+**Other definitions of a limit cycle** (`lean/Hilbert16/Robust/`, new in v1.1.0). Textbooks define
+a limit cycle in more than one way. The bound also holds under each of the following, with the same
+three axioms:
+- OpenAI's QuinticLienard challenge (openai/math, commit `3344da5`). The set of limit cycles and
+  their number are the same as ours, for every planar polynomial field
+  (`OpenAIDefinitionEquivalence.limitCycleSet_eq`, `numLimitCycles_eq`).
+- Perko, *Differential Equations and Dynamical Systems*, 3rd ed., §3.3, Definition 2: a periodic
+  orbit that is the α- or ω-limit set of another trajectory. Cycles 1 and 3 are α-limits, and
+  cycles 2 and 4 are ω-limits (`yuZengFourPerkoCycles`, `four_le_numPerkoLimitCycles`).
+- Isolation from every periodic orbit that *meets* a neighbourhood, not only from those contained in
+  it. The easy direction holds for every field (`MeetsImpliesContains.isLimitCycle_of_meets`), and
+  both directions hold for the four cycles (`yuZengFourMeetsCycles`, `four_le_numMeetsLimitCycles`).
+  For every C¹ planar field, the converse follows from Dumortier, Llibre and Artés (2006),
+  Proposition 1.22; that general converse is not formalized.
+
+The target statements for Perko's definition and for the "meets" form were fixed in separate files
+before their proofs were written, and they are frozen in `cert/robust_frozen/`.
+
+**Controls and mutants** (`lean/Hilbert16/Sanity/`, new in v1.1.0). These files test whether the
+sanity theorems would catch plausible mistakes in the definitions:
+- **Eight mutants:** each changes exactly one clause, and a theorem shows that a sanity statement
+  becomes false under it.
+- **A same-period control,** which closes the gap noted in v1.0: an isolation clause restricted to
+  orbits of the same period.
+- **A sink and an attracting circle,** which test the primitive-return clause and the count by
+  image.
+
+Three plausible mistakes are not caught by any test: counting an infinite set as zero, counting only
+fields of degree exactly n, and changing the degree convention. None of them can make a false lower
+bound provable.
+
 **How the proof goes.** The proof is organized around `YuZengCertificate'`
 (`lean/Hilbert16/YuZengTarget.lean`). This asks for four local Poincaré maps on the window
 `{0} × (0, 1)`. The four brackets are intervals of the `y` coordinate on that window:
@@ -196,7 +228,7 @@ idea, with an independent proof.
 
 ## What has been checked, and by whom
 
-Four exports were checked. A verdict counts for a theorem only on an export that contains it.
+Five exports were checked. A verdict counts for a theorem only on an export that contains it.
 - **The final export** is the closure of `four_le_hilbertNumber_two` alone (`leanexport`, NDJSON
   3.1.0):
   - 392 068 407 bytes and 87 000 declarations;
@@ -225,6 +257,16 @@ Four exports were checked. A verdict counts for a theorem only on an export that
   `H16Num.yzC4_returnMap` and `H16Num.yzC4_fixedPoint`:
   - 61 117 declarations;
   - SHA-256 `881dbfd40ea13283badd0bc1db08ad4ca608016f79635a009ef46cf811f9b808`.
+- **The robust export** is the closure of the 26 theorems listed in `cert/robust_names.txt`: the
+  results under the other definitions, the controls and the mutants.
+  - Size and hash: 399 079 173 bytes, 87 639 declarations, SHA-256
+    `fb69941fbc1b3ebfd52ebaeb29036f49bf00ee7d6595e704f55e8c233f1f4747`. The Mac and Linux clean
+    builds produced it byte for byte.
+  - Verdicts: all seven external checkers accepted it. Six ran on the Mac; the sandboxed
+    `lake check` ran on Linux. Details are in the verification record, §17.
+
+  The main export is unchanged. It was rebuilt for v1.1.0, and it reproduced byte for byte
+  (`521275dd…24e9`).
 
 <details>
 <summary>All checks: tool, export, platform and result</summary>
@@ -294,8 +336,10 @@ Details of every run: [verification record](notes/VERIFICATION.md).
 >     recorded. Its other two statements follow a specification relayed by the project owner.
 > - **Comparator pins the statements and coefficients. It does not show that the definitions in
 >   `Basic.lean` mean what they should.**
-> - **The sanity theorems do not settle this either.** For example, no test catches an isolation
->   clause restricted to orbits of the same period.
+> - **The sanity theorems and the mutation tests do not settle this either.** They test chosen
+>   properties and chosen mistakes. The results in `lean/Hilbert16/Robust/` show that the bound
+>   holds under three other common definitions. None of these definitions has been reviewed by a
+>   specialist either.
 > - **The definitions and statements await review by a qualified human.**
 > - **This is a computer-checked proof of a known lower bound.** It is not H(2) = 4, and it is not a
 >   solution of Hilbert's 16th problem.
