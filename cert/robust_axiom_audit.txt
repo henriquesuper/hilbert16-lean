@@ -1,0 +1,31 @@
+# cd lean && lake env lean ../cert/robust_axiom_audit.lean   (branch release-1.1.0, clean build of 2026-12-04 PST, Mac)
+'yuZengFourPerkoCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_le_numPerkoLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'yuZengFourMeetsCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'four_le_numMeetsLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIDefinitionEquivalence.isPeriodicOrbitOAI_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIDefinitionEquivalence.limitCycleSet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIDefinitionEquivalence.numLimitCycles_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimitivePeriodEquivalence.image_iff_periodic_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeetsImpliesContains.isLimitCycle_of_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SamePeriodMutation.unit_not_limit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SamePeriodMutation.unit_mutant_limit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SamePeriodMutation.numLimitCycles_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert16MutationControls.Drain.sink_numLimitCycles_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert16MutationControls.Drain.sink_mutant_limitCycleSet_eq_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Hilbert16MutationControls.Drain.sink_mutant_numLimitCycles_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AttractingCircleControl.attracting_orbit_is_limit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AttractingCircleControl.time_shifted_orbits_count_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.P1.p1_kills_G4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.P2.p2_kills_G4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.P2.p2_kills_G2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.P3.p3_kills_G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.P4.p4_kills_G1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.L1.l1_kills_linearCenter_numLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.L2.l2_kills_linearCenter_numLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.L3.l3_kills_linearCenter_numLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mutant.C1.c1_kills_cubicOneCycle_numLimitCycles' depends on axioms: [propext, Classical.choice, Quot.sound]

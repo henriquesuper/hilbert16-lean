@@ -150,8 +150,12 @@ OUTSIDE = [
     # token in it is an error, and --lean adds it to the logical check (as --tests does).
     (r"^Hilbert16\.Sanity\.", "definition sanity theorems, not imported by the root",
      ()),
+    # v1.1.0: imported by the second root Hilbert16Robust, not by Hilbert16. Proved, checked like
+    # the Sanity modules: any forbidden or meta token is an error, and --lean adds them.
+    (r"^Hilbert16\.Robust\.",
+     "v1.1.0 modules, not imported by the root (imported by Hilbert16Robust)", ()),
 ]
-PROVED_PAT = r"^Hilbert16\.Sanity\."
+PROVED_PAT = r"^Hilbert16\.(Sanity|Robust)\."
 allmods = set()
 for d, _, fs in os.walk(os.path.join(LEAN, "Hilbert16")):
     for f in fs:
