@@ -1,7 +1,7 @@
 name = "Hilbert16"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Hilbert16"]
+defaultTargets = ["Hilbert16", "Hilbert16Robust"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -18,4 +18,8 @@ scope = "leanprover-community"
 name = "Hilbert16"
 # Mathlib sets requiresModuleSystem; our files are not modules. Without this, Lake replicates
 # that warning along every import path into the .trace logs (exponential in import depth).
+allowNonModules = true
+
+[[lean_lib]]
+name = "Hilbert16Robust"
 allowNonModules = true
