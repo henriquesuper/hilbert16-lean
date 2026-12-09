@@ -4,7 +4,7 @@
 
 **Uma prova em Lean 4, conferida pelo núcleo do Lean, de que H(2) ≥ 4**
 
-![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axiomas: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axiomas-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![verificadores externos: 7 aceitaram](https://img.shields.io/badge/verificadores%20externos-7%20aceitaram-brightgreen) ![revisão por especialista: pendente](https://img.shields.io/badge/revis%C3%A3o%20por%20especialista-pendente-orange) [![licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703212.svg)](https://doi.org/10.5281/zenodo.24703212)
+[![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue)](lean/lean-toolchain) [![Mathlib a495318](https://img.shields.io/badge/Mathlib-a495318-blue)](lean/lake-manifest.json) [![axiomas: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axiomas-propext%2C%20Classical.choice%2C%20Quot.sound-blue)](cert/axiom_audit_m8.txt) [![verificadores externos: 7 aceitaram](https://img.shields.io/badge/verificadores%20externos-7%20aceitaram-brightgreen)](notes/VERIFICATION.md) [![revisão por especialista: pendente](https://img.shields.io/badge/revis%C3%A3o%20por%20especialista-pendente-orange)](#o-que-ainda-está-pendente) [![prova escrita por: agentes de IA](https://img.shields.io/badge/prova%20escrita%20por-agentes%20de%20IA-lightgrey)](AI_CONTRIBUTIONS.md) [![licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703212.svg)](https://doi.org/10.5281/zenodo.24703212)
 
 Aqui, $H(n)$ é o número de Hilbert: o maior número de ciclos limite (órbitas fechadas isoladas)
 que um campo vetorial polinomial no plano de grau no máximo $n$ pode ter. A definição admite o
@@ -55,6 +55,7 @@ flowchart TD
   subgraph R["Precisa ser lido e revisado à mão"]
     A["Definições<br>Basic.lean, yuZengSystem"]
     S["Enunciados finais<br>YuZengFinal.lean"]
+    O["Outras definições de ciclo limite<br>Robust/ (v1.1.0)"]
   end
   subgraph U["Não confiável"]
     P["Geradores em Python<br>cert/"] --> L["Dados dos certificados<br>bolas diádicas como literais do Lean"]
@@ -66,6 +67,7 @@ flowchart TD
   end
   A --> C
   S --> C
+  O --> C
   L --> C
   G["Desafios do Comparator<br>lean/Challenge/"] --> F
   H["Revisão humana qualificada<br>pendente"] -.-> R
@@ -73,7 +75,7 @@ flowchart TD
   classDef untrusted fill:#FAEEDA,stroke:#854F0B,color:#412402
   classDef checked fill:#E1F5EE,stroke:#0F6E56,color:#04342C
   classDef pending fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A,stroke-dasharray:4 3
-  class A,S read
+  class A,S,O read
   class P,L untrusted
   class C,D,E,F checked
   class H pending

@@ -4,7 +4,7 @@
 
 **A Lean 4 proof, checked by Lean's kernel, that H(2) ≥ 4**
 
-![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue) ![axioms: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axioms-propext%2C%20Classical.choice%2C%20Quot.sound-blue) ![external checkers: 7 accepted](https://img.shields.io/badge/external%20checkers-7%20accepted-brightgreen) ![specialist review: pending](https://img.shields.io/badge/specialist%20review-pending-orange) [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703212.svg)](https://doi.org/10.5281/zenodo.24703212)
+[![Lean v4.37.0-rc1](https://img.shields.io/badge/Lean-v4.37.0--rc1-blue)](lean/lean-toolchain) [![Mathlib a495318](https://img.shields.io/badge/Mathlib-a495318-blue)](lean/lake-manifest.json) [![axioms: propext, Classical.choice, Quot.sound](https://img.shields.io/badge/axioms-propext%2C%20Classical.choice%2C%20Quot.sound-blue)](cert/axiom_audit_m8.txt) [![external checkers: 7 accepted](https://img.shields.io/badge/external%20checkers-7%20accepted-brightgreen)](notes/VERIFICATION.md) [![specialist review: pending](https://img.shields.io/badge/specialist%20review-pending-orange)](#what-is-still-pending) [![proof written by: AI agents](https://img.shields.io/badge/proof%20written%20by-AI%20agents-lightgrey)](AI_CONTRIBUTIONS.md) [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703212.svg)](https://doi.org/10.5281/zenodo.24703212)
 
 Here $H(n)$ is the Hilbert number: the largest number of limit cycles (isolated closed orbits)
 that a polynomial vector field in the plane of degree at most $n$ can have. The definition allows
@@ -53,6 +53,7 @@ flowchart TD
   subgraph R["Must be read and reviewed by hand"]
     A["Definitions<br>Basic.lean, yuZengSystem"]
     S["Final statements<br>YuZengFinal.lean"]
+    O["Other definitions of a limit cycle<br>Robust/ (v1.1.0)"]
   end
   subgraph U["Untrusted"]
     P["Python generators<br>cert/"] --> L["Certificate data<br>dyadic balls as Lean literals"]
@@ -64,6 +65,7 @@ flowchart TD
   end
   A --> C
   S --> C
+  O --> C
   L --> C
   G["Comparator challenges<br>lean/Challenge/"] --> F
   H["Qualified human review<br>pending"] -.-> R
@@ -71,7 +73,7 @@ flowchart TD
   classDef untrusted fill:#FAEEDA,stroke:#854F0B,color:#412402
   classDef checked fill:#E1F5EE,stroke:#0F6E56,color:#04342C
   classDef pending fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A,stroke-dasharray:4 3
-  class A,S read
+  class A,S,O read
   class P,L untrusted
   class C,D,E,F checked
   class H pending
