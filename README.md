@@ -48,36 +48,12 @@ Some source comments refer to working notes that are not part of this release.
 | `4 ≤ HilbertNumber 2`, with no `sorry` and no axiom beyond `propext`, `Classical.choice` and `Quot.sound` | Lean's kernel; seven external checkers accepted the final export; Comparator found the statements equal to those of a separately written challenge | A known lower bound, not H(2) = 4; the definitions and final statements await qualified human review; the challenge is not fully independent of the proof |
 | The same lower bound under three other definitions of a limit cycle: OpenAI's (equivalent for every field), Perko's (an α- or ω-limit of another trajectory), and isolation from every periodic orbit that meets a neighbourhood | Lean's kernel; all seven external checkers accepted the robust export (Mac and Linux) | These definitions are in this repository too, and await the same review; there is no Comparator challenge for them |
 
-```mermaid
-flowchart TD
-  subgraph R["Must be read and reviewed by hand"]
-    A["Definitions<br>Basic.lean, yuZengSystem"]
-    S["Final statements<br>YuZengFinal.lean"]
-    O["Other definitions of a limit cycle<br>Robust/ (v1.1.0)"]
-  end
-  subgraph U["Untrusted"]
-    P["Python generators<br>cert/"] --> L["Certificate data<br>dyadic balls as Lean literals"]
-  end
-  subgraph K["Checked by machine"]
-    C["Lean kernel<br>lake build, decide +kernel"] --> D["NDJSON export<br>leanexport"]
-    D --> E["External checkers<br>con-ron, con-leche, nanoda,<br>leanchecker, leanchecker-paranoid,<br>lean4lean, lake check"]
-    D --> F["lake comparator"]
-  end
-  A --> C
-  S --> C
-  O --> C
-  L --> C
-  G["Comparator challenges<br>lean/Challenge/"] --> F
-  H["Qualified human review<br>pending"] -.-> R
-  classDef read fill:#EEEDFE,stroke:#534AB7,color:#26215C
-  classDef untrusted fill:#FAEEDA,stroke:#854F0B,color:#412402
-  classDef checked fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-  classDef pending fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A,stroke-dasharray:4 3
-  class A,S,O read
-  class P,L untrusted
-  class C,D,E,F checked
-  class H pending
-```
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagram/trust-en-dark.svg">
+  <img src="docs/diagram/trust-en-light.svg" width="520" alt="Diagram of what the trust in the proof rests on. Untrusted: Python generators (cert/) produce the certificate data (dyadic balls as Lean literals). Must be read and reviewed by hand: the definitions (Basic.lean, yuZengSystem), the final statements (YuZengFinal.lean) and the other definitions of a limit cycle (Robust/, v1.1.0). A qualified human review of this group is pending. Checked by machine: the Lean kernel (lake build, decide +kernel) receives the certificate data and the three hand-reviewed items and feeds the NDJSON export (leanexport). The export goes to the external checkers (con-ron, con-leche, nanoda, leanchecker, leanchecker-paranoid, lean4lean, lake check) and to lake comparator. The Comparator challenges (lean/Challenge/), outside the groups, also go to lake comparator.">
+</picture>
+</p>
 
 ## Contents
 

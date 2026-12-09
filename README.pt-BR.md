@@ -50,36 +50,12 @@ Alguns comentários do código-fonte citam notas de trabalho que não fazem part
 | `4 ≤ HilbertNumber 2`, sem `sorry` e sem axioma além de `propext`, `Classical.choice` e `Quot.sound` | O núcleo do Lean; sete verificadores externos aceitaram o export final; o Comparator achou os enunciados iguais aos de um desafio escrito à parte | Uma cota inferior já conhecida, não H(2) = 4; as definições e os enunciados finais aguardam revisão humana qualificada; o desafio não é totalmente independente da prova |
 | A mesma cota inferior por outras três definições de ciclo limite: a da OpenAI (equivalente para qualquer campo), a do Perko (α- ou ω-limite de outra trajetória) e o isolamento em relação a toda órbita periódica que toca uma vizinhança | Kernel do Lean; os sete verificadores externos aceitaram o export robusto (Mac e Linux) | Essas definições também estão neste repositório e aguardam a mesma revisão; não há desafio do Comparator para elas |
 
-```mermaid
-flowchart TD
-  subgraph R["Precisa ser lido e revisado à mão"]
-    A["Definições<br>Basic.lean, yuZengSystem"]
-    S["Enunciados finais<br>YuZengFinal.lean"]
-    O["Outras definições de ciclo limite<br>Robust/ (v1.1.0)"]
-  end
-  subgraph U["Não confiável"]
-    P["Geradores em Python<br>cert/"] --> L["Dados dos certificados<br>bolas diádicas como literais do Lean"]
-  end
-  subgraph K["Conferido por máquina"]
-    C["Núcleo do Lean<br>lake build, decide +kernel"] --> D["Export NDJSON<br>leanexport"]
-    D --> E["Verificadores externos<br>con-ron, con-leche, nanoda,<br>leanchecker, leanchecker-paranoid,<br>lean4lean, lake check"]
-    D --> F["lake comparator"]
-  end
-  A --> C
-  S --> C
-  O --> C
-  L --> C
-  G["Desafios do Comparator<br>lean/Challenge/"] --> F
-  H["Revisão humana qualificada<br>pendente"] -.-> R
-  classDef read fill:#EEEDFE,stroke:#534AB7,color:#26215C
-  classDef untrusted fill:#FAEEDA,stroke:#854F0B,color:#412402
-  classDef checked fill:#E1F5EE,stroke:#0F6E56,color:#04342C
-  classDef pending fill:#F1EFE8,stroke:#5F5E5A,color:#2C2C2A,stroke-dasharray:4 3
-  class A,S,O read
-  class P,L untrusted
-  class C,D,E,F checked
-  class H pending
-```
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagram/trust-pt-dark.svg">
+  <img src="docs/diagram/trust-pt-light.svg" width="520" alt="Diagrama do que sustenta a confiança na prova. Não confiável: os geradores em Python (cert/) produzem os dados dos certificados (bolas diádicas como literais do Lean). Precisa ser lido e revisado à mão: as definições (Basic.lean, yuZengSystem), os enunciados finais (YuZengFinal.lean) e as outras definições de ciclo limite (Robust/, v1.1.0). A revisão humana qualificada desse grupo está pendente. Conferido por máquina: o núcleo do Lean (lake build, decide +kernel) recebe os dados dos certificados e os três itens revisados à mão e alimenta o export NDJSON (leanexport). O export vai para os verificadores externos (con-ron, con-leche, nanoda, leanchecker, leanchecker-paranoid, lean4lean, lake check) e para o lake comparator. Os desafios do Comparator (lean/Challenge/), fora dos grupos, também vão para o lake comparator.">
+</picture>
+</p>
 
 ## Sumário
 

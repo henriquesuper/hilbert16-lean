@@ -6,7 +6,7 @@ Alves, directed the project and is responsible for it. Nothing here should be tr
 who wrote it; the last section says what the trust rests on.
 
 Work started on 2026-11-21. The first commit is dated 2026-11-22. This file describes the state
-on 2026-12-08.
+on 2026-12-09.
 
 ## Ricky Alves
 
@@ -271,6 +271,14 @@ were not relied on: Claude Code compiled every file again, with the real imports
   - chose the tasks and their order;
   - read the definition and Propositions 1.21–1.22 of Dumortier, Llibre and Artés in the original
     pages himself.
+
+## Changes in v1.1.4
+
+The trust diagram in both READMEs (`docs/diagram/`) was drawn by Claude Fable 5.2 ("Fable") at
+Ricky's request. Fable wrote the generator `docs/diagram/gen.py`, which produces the four SVG files
+(English and Portuguese, light and dark). It replaces the Mermaid diagram of v1.1.3 and adds no
+claim: the Orchestrator checked that its labels and arrows match that diagram, measured the contrast
+of its text, and regenerated the four files from `gen.py` byte for byte.
 
 ## What the agents did not do
 
