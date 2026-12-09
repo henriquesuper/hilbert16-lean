@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24703213
     description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.24990445
+    description: "Version 1.1.1"
 abstract: >-
   A Lean 4 proof, checked by Lean's kernel, of the known lower bound
   H(2) >= 4 for the second part of Hilbert's 16th problem. The proof
