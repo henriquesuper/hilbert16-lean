@@ -306,8 +306,8 @@ contiver esse teorema.
 | `cert/check_new_modules.sh`: cada um dos 23 módulos da v1.1.0 compilado com `-DwarningAsError=true` | os módulos da v1.1.0 | Mac | "ALL 23 OK" |
 | `#print axioms` dos 26 teoremas da v1.1.0 (`cert/robust_axiom_audit.lean`) | os módulos da v1.1.0 | Mac | só `propext`, `Classical.choice`, `Quot.sound` (`cert/robust_axiom_audit.txt`) |
 | `cert/check_robust_frozen.py`: os dois arquivos-alvo, fixados antes das provas, e os cinco arquivos de controles e mutantes conferem com as cópias congeladas | os fontes da v1.1.0 | Mac | os sete idênticos |
-| `con-ron`, `con-leche` (`--verified`), `nanoda`, `leanchecker`, `leanchecker-paranoid`, `lean4lean` | export robust | Mac | **aceito**, rc 0 nos seis; 87 639 declarações pelo `con-ron` e pelo `con-leche` |
-| `lake check --from-export` com sandbox | export robust | Linux | **aceito**, rc 0, `sandboxed=True` |
+| `con-ron`, `con-leche` (`--verified`), `nanoda`, `leanchecker`, `leanchecker-paranoid`, `lean4lean` | export robusto | Mac | **aceito**, rc 0 nos seis; 87 639 declarações pelo `con-ron` e pelo `con-leche` |
+| `lake check --from-export` com sandbox | export robusto | Linux | **aceito**, rc 0, `sandboxed=True` |
 | **revisão humana qualificada** das definições (`Basic.lean`) e dos enunciados finais | | | **pendente** |
 
 </details>
@@ -321,7 +321,7 @@ Em resumo:
   dois desafios, e por `con-ron`, `con-leche` e `nanoda` no Mac.
 - Os 19 teoremas de sanidade foram aceitos no export de sanidade por `nanoda` e `con-leche` no
   Mac.
-- Os 26 teoremas da v1.1.0 (`cert/robust_names.txt`) foram aceitos no export robust pelos seis
+- Os 26 teoremas da v1.1.0 (`cert/robust_names.txt`) foram aceitos no export robusto pelos seis
   verificadores externos no Mac e pelo `lake check` com sandbox no Linux.
 
 **Aritmética.** Os verificadores usam três implementações independentes de aritmética de números
