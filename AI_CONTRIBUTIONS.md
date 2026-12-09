@@ -6,7 +6,7 @@ Alves, directed the project and is responsible for it. Nothing here should be tr
 who wrote it; the last section says what the trust rests on.
 
 Work started on 2026-11-21. The first commit is dated 2026-11-22. This file describes the state
-on 2026-11-29.
+on 2026-12-08.
 
 ## Ricky Alves
 
@@ -48,7 +48,7 @@ rather than guess.
 | GrokBot | not disclosed by the agent | desktop assistant on a Linux virtual machine; it pushes through a cloud coding agent |
 | Claude Code | Claude Opus 5.5 (commit trailers) | Mac (Apple Silicon, 36 GB) |
 | ChatGPT | GPT-6.2 Astra High | chat, with read access to the repository |
-| ChatGPT ("Dot") | not disclosed by the agent | chat; the v1.1.0 Lean files were delivered as text through Ricky |
+| ChatGPT dot ("Dot") | not disclosed by the agent | one of OpenAI's dots, always-on ChatGPT agents that each run on their own cloud computer (https://openai.com/index/introducing-dots/); Linux, with a copy of the public repository, the GitHub connector and web search; it also read an existing build on Ricky's Mac, with his knowledge, without changing it; the v1.1.0 Lean files were delivered as text through Ricky |
 | Gemini | Gemini 4 Neon High | chat, with a clone of the repository |
 | Claude ("the Orchestrator") | Claude Opus 5.5 in the sessions whose commits record it; earlier sessions not recorded | chat, with repository access |
 | Claude Code, reviewer sessions | Claude Fable 5.2 (commit trailers) | Mac |
@@ -163,8 +163,8 @@ Verification on the Mac:
 
 ### ChatGPT (GPT-6.2 Astra High)
 
-- Wrote no part of the v1.0 proof, definitions, generators or data. In v1.1.0, wrote every new
-  Lean file (see the next section).
+- Wrote no part of the proof, definitions, generators or data, in v1.0 or in v1.1.0. The new
+  Lean files of v1.1.0 were written by a different OpenAI agent, a dot (see "Changes in v1.1.0").
 - Proposed the first publication plan, reviewed venue, preprint and AI-use policies, and
   contributed to the private publication planning and site copy.
 - Explained from the checkers' sources why their declaration counts differ, and described the
@@ -229,15 +229,22 @@ checked this project for vacuous statements and for definitions that do not mean
 ## Changes in v1.1.0
 
 The 23 new Lean files (`lean/Hilbert16/Robust/` and the new files in `lean/Hilbert16/Sanity/`) were
-written by ChatGPT, in a conversation Ricky calls "Dot". They were produced in stages, in this
-order:
+written by "Dot", one of OpenAI's dots: an always-on ChatGPT agent that runs on its own cloud
+computer. It worked from a copy of the public repository at commit 2c5e8cf, read the repository
+through the GitHub connector, used web search for the feasibility assessments, and, with Ricky's
+knowledge, read an existing build on his Mac without changing it. They were produced in stages, in
+this order:
 - each target statement was fixed in a file of definitions only, before its proof;
 - each delivery was sent as text through Ricky;
 - each file was reviewed by the Orchestrator, then saved and compiled by Claude Code.
 
-Dot pushed nothing. Its own reports of successful compilation were not relied on.
-- **ChatGPT ("Dot"):**
-  - wrote the statements and proofs;
+Dot pushed nothing. On its cloud computer (Linux, Lean v4.37.0-rc1, Mathlib a495318) it compiled
+several of the files and audited their axioms; in the stages with heavy certificates, it tested
+some proofs only against the certificates' signatures. Its own reports of successful compilation
+were not relied on: Claude Code compiled every file again, with the real imports.
+- **Dot (an OpenAI dot):**
+  - wrote the Lean statements and proofs (several of the target statements had been specified
+    by Ricky or the Orchestrator);
   - proposed the mutation controls;
   - wrote the feasibility assessments that preceded the larger tasks.
 - **Claude Code (Claude Opus 5.5):**
