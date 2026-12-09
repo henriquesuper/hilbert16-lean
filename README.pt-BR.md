@@ -21,11 +21,13 @@ limite de um campo vetorial polinomial plano de grau n. O número de Hilbert é
 H(n) = \sup \{\, \text{número de ciclos limite de } F \;:\; F \text{ campo vetorial polinomial plano},\ \deg\, F \le n \,\} \in ℕ \cup \{\infty\}.
 ```
 
-Até outubro de 2026 não se sabia se H(2) é
-finito. Em 6 de outubro de 2026 a OpenAI publicou um manuscrito (só o artigo, sem formalização em
-Lean) que afirma que H(n) é finito para todo n; até onde sabemos, ele não foi verificado de forma
-independente. A cota inferior H(2) ≥ 4 é conhecida desde 1979–1980 (Chen e Wang; Shi). Este
-repositório contém uma prova dessa cota inferior conferida pelo núcleo do Lean.
+Até outubro de 2026 não se sabia se H(2) é finito. Em 6 de outubro de 2026 a OpenAI publicou um
+manuscrito que afirma que H(n) é finito para todo n. A formalização em Lean que o acompanha cobre só
+um caso especial, os sistemas de Liénard quínticos x' = y − F(x), y' = −x com grau de F ≤ 5 (no
+máximo dois ciclos limite, e exatamente dois para algum F); até onde sabemos (dezembro de 2026), a
+afirmação geral não foi verificada de forma independente. A cota inferior H(2) ≥ 4 é conhecida desde
+1979–1980 (Chen e Wang; Shi). Este repositório contém uma prova dessa cota inferior conferida pelo
+núcleo do Lean.
 
 > [!NOTE]
 > **Estado:** este artefato formal é publicado antes do artigo, que virá depois. As definições
@@ -229,6 +231,12 @@ Qin e Sun (2026, arXiv:2610.12218) formalizaram em Lean cotas inferiores explíc
 graus altos (d ≥ 31); o lema de cruzamento angular em `lean/Hilbert16/Ode/Angular.lean` segue a
 ideia deles, com uma prova independente.
 
+Liu, Qin e Sun (2026, arXiv:2611.37789) provam que H(D) cresce pelo menos como uma potência de D com
+expoente maior que 2: H(D) ≥ 343^(−2,221004) · D^2,221004 para todo D ≥ 343. O artigo vem com uma
+formalização em Lean 4 (<https://github.com/AscendFoam/hilbert16-power-lower-bound-lean>), que não
+verificamos. Os ciclos limite deles são hiperbólicos, e a condição de isolamento é a mesma usada
+aqui: toda órbita periódica contida numa vizinhança.
+
 ## O que foi verificado, e por quem
 
 Foram verificados cinco exports. O veredito de um verificador só vale para um teorema se o export
@@ -279,7 +287,7 @@ contiver esse teorema.
 | `lake build Hilbert16`: o núcleo do Lean confere todas as provas, inclusive as verificações de certificado com `decide +kernel` | a biblioteca | Mac (build de referência do zero da árvore anterior ao congelamento, 575 módulos) e Linux (do zero, 575 módulos da árvore um pouco anterior) | tudo OK |
 | `#print axioms` dos teoremas finais e dos quatro certificados de intervalo (`lean/Hilbert16/AxiomAuditMain.lean`) | a biblioteca | Mac e Linux | só `propext`, `Classical.choice`, `Quot.sound` (`cert/axiom_audit_m8.txt`) |
 | `#print axioms` dos 19 teoremas de sanidade (`cert/sanity_axiom_audit.lean`) | os módulos de sanidade | Mac | só `propext`, `Classical.choice`, `Quot.sound` (`cert/sanity_axiom_audit.txt`) |
-| `cert/check_no_sorry.py --lean --tests`: o fecho de importação da raiz, os testes negativos e os módulos de sanidade não têm `sorry`, `native_decide`, axioma extra, desligamento do núcleo nem metaprogramação; todo outro módulo versionado é listado e classificado | os fontes | Mac | OK |
+| `cert/check_no_sorry.py --lean --tests`: o fecho de importação da raiz, os testes negativos e os módulos de sanidade não têm `sorry`, `native_decide`, axioma extra, desligamento do núcleo nem metaprogramação; todo outro módulo versionado é listado e classificado | os fontes | Mac; na v1.1.0, Mac e Linux | OK |
 | testes negativos: certificados errados de propósito são rejeitados (`lean/Hilbert16/Tests/`) | a biblioteca | Mac | feitos: ciclos 1 a 3 (`NegativeC123`) e ciclo 4 (`NegativeC4`) |
 | `con-ron`, `con-leche` (`--verified`) | export final | Mac e Linux | **aceito**, 87 000 declarações. No Linux, o con-ron rodou sozinho com `--jobs=1`; o con-leche rodou numa máquina separada na nuvem, com o export baixado do Zenodo |
 | `nanoda` (lista de axiomas imposta) | export final | Mac e Linux | **aceito**, rc 0, 88 981 declarações pela contagem dele nas duas |
@@ -294,6 +302,12 @@ contiver esse teorema.
 | `con-ron`, `con-leche` (`--verified`) | export dos corolários do ciclo 4 | Mac | **aceito**, 61 117 declarações, rc 0 |
 | controles: `sorryAx` e uma prova errada são recusados por `con-ron`, `con-leche`, `nanoda` e `lake check`; `leanchecker`, `leanchecker-paranoid` e `lean4lean` aceitam `sorryAx` | exports pequenos de controle | Mac e Linux | feitos |
 | controles do Comparator (`cert/negctl/toy/` e dois desafios alterados): a solução de brinquedo correta é aceita; as soluções de brinquedo com `sorry` e com axioma extra são recusadas na verificação de axiomas; a solução de brinquedo de outro enunciado é recusada na comparação de enunciados; a solução verdadeira contra um desafio com ε trocado (`neg_eps`) e contra um que afirma 5 em vez de 4 (`neg_five`) é recusada na comparação de enunciados | exports de brinquedo; export da solução | Linux, com sandbox | feitos: os seis como esperado, registrados com hashes |
+| `lake build` dos dois alvos padrão, `Hilbert16` e `Hilbert16Robust` (v1.1.0) | a biblioteca | Mac (build limpo, 590 módulos) e Linux (do zero, 599 módulos) | tudo OK |
+| `cert/check_new_modules.sh`: cada um dos 23 módulos da v1.1.0 compilado com `-DwarningAsError=true` | os módulos da v1.1.0 | Mac | "ALL 23 OK" |
+| `#print axioms` dos 26 teoremas da v1.1.0 (`cert/robust_axiom_audit.lean`) | os módulos da v1.1.0 | Mac | só `propext`, `Classical.choice`, `Quot.sound` (`cert/robust_axiom_audit.txt`) |
+| `cert/check_robust_frozen.py`: os dois arquivos-alvo, fixados antes das provas, e os cinco arquivos de controles e mutantes conferem com as cópias congeladas | os fontes da v1.1.0 | Mac | os sete idênticos |
+| `con-ron`, `con-leche` (`--verified`), `nanoda`, `leanchecker`, `leanchecker-paranoid`, `lean4lean` | export robust | Mac | **aceito**, rc 0 nos seis; 87 639 declarações pelo `con-ron` e pelo `con-leche` |
+| `lake check --from-export` com sandbox | export robust | Linux | **aceito**, rc 0, `sandboxed=True` |
 | **revisão humana qualificada** das definições (`Basic.lean`) e dos enunciados finais | | | **pendente** |
 
 </details>
@@ -307,6 +321,8 @@ Em resumo:
   dois desafios, e por `con-ron`, `con-leche` e `nanoda` no Mac.
 - Os 19 teoremas de sanidade foram aceitos no export de sanidade por `nanoda` e `con-leche` no
   Mac.
+- Os 26 teoremas da v1.1.0 (`cert/robust_names.txt`) foram aceitos no export robust pelos seis
+  verificadores externos no Mac e pelo `lake check` com sandbox no Linux.
 
 **Aritmética.** Os verificadores usam três implementações independentes de aritmética de números
 grandes:
@@ -388,9 +404,12 @@ lake build Hilbert16                    # pesado: horas, vários GB por processo
 lake env lean Hilbert16/AxiomAuditMain.lean
 lake build Hilbert16.Sanity.Definitions Hilbert16.Sanity.YuZengExplicit Hilbert16.Sanity.OneCycle
 lake env lean ../cert/sanity_axiom_audit.lean
+lake build Hilbert16Robust              # v1.1.0: outras definições, controles e mutantes
+lake env lean ../cert/robust_axiom_audit.lean
 lake build Hilbert16.Tests.NegativeC123 Hilbert16.Tests.NegativeC4   # necessário para o --tests abaixo
 cd .. && python3 cert/check_no_sorry.py --lean --tests
 python3 cert/check_sanity_frozen.py
+python3 cert/check_robust_frozen.py
 # export e núcleos independentes
 cd lean && lake env leanexport Hilbert16.YuZengFinal -- four_le_hilbertNumber_two > final.ndjson
 shasum -a 256 final.ndjson
@@ -398,6 +417,8 @@ python3 ../cert/ndjson_axioms.py final.ndjson --allow propext,Classical.choice,Q
 ~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron --verified --jobs=8 final.ndjson
 ~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-leche --verified --jobs=8 final.ndjson
 lake check --from-export final.ndjson   # só no Linux (precisa do bwrap)
+lake env leanexport Hilbert16Robust -- $(cat ../cert/robust_names.txt) > robust.ndjson   # bash
+# as mesmas verificações em robust.ndjson; o SHA-256 é fb69941fbc1b3ebfd52ebaeb29036f49bf00ee7d6595e704f55e8c233f1f4747 (notes/VERIFICATION.md, seção 17)
 ```
 
 </details>

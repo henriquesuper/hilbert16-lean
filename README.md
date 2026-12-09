@@ -21,9 +21,10 @@ the limit cycles of a planar polynomial vector field of degree n. The Hilbert nu
 H(n) = \sup \{\, \text{number of limit cycles of } F \;:\; F \text{ a planar polynomial vector field},\ \deg\, F \le n \,\} \in ℕ \cup \{\infty\}.
 ```
 
-Until October 2026 it was not known
-whether H(2) is finite. On 6 October 2026 OpenAI released a manuscript (paper only, without Lean
-formalization) claiming that H(n) is finite for every n; as far as we know, it has not been
+Until October 2026 it was not known whether H(2) is finite. On 6 October 2026 OpenAI released a
+manuscript claiming that H(n) is finite for every n. Its Lean formalization covers only a special
+case, the quintic Liénard systems x' = y − F(x), y' = −x with deg F ≤ 5 (at most two limit cycles,
+and exactly two for some F); as far as we know (December 2026), the general claim has not been
 independently verified. The lower bound H(2) ≥ 4 has been known since 1979–1980 (Chen and Wang;
 Shi). This repository contains a proof of that lower bound that is checked by the Lean kernel.
 
@@ -226,6 +227,13 @@ Qin and Sun (2026, arXiv:2610.12218) formalized in Lean explicit lower bounds fo
 degrees (d ≥ 31); the angular-crossing lemma in `lean/Hilbert16/Ode/Angular.lean` follows their
 idea, with an independent proof.
 
+Liu, Qin and Sun (2026, arXiv:2611.37789) prove that H(D) grows at least like a power of D with
+exponent greater than 2: H(D) ≥ 343^(−2.221004) · D^2.221004 for every D ≥ 343. The paper is
+accompanied by a Lean 4 formalization
+(<https://github.com/AscendFoam/hilbert16-power-lower-bound-lean>), which we have not checked. Their
+limit cycles are hyperbolic, and their isolation condition is the one used here: every periodic
+orbit contained in a neighbourhood.
+
 ## What has been checked, and by whom
 
 Five exports were checked. A verdict counts for a theorem only on an export that contains it.
@@ -276,7 +284,7 @@ Five exports were checked. A verdict counts for a theorem only on an export that
 | `lake build Hilbert16`: Lean's kernel checks every proof, including the `decide +kernel` certificate checks | the library | Mac (clean reference build of the tree before the freeze, 575 modules) and Linux (from scratch, 575 modules of the slightly earlier tree) | all OK |
 | `#print axioms` of the final theorems and the four bracket certificates (`lean/Hilbert16/AxiomAuditMain.lean`) | the library | Mac and Linux | only `propext`, `Classical.choice`, `Quot.sound` (`cert/axiom_audit_m8.txt`) |
 | `#print axioms` of the 19 sanity theorems (`cert/sanity_axiom_audit.lean`) | the sanity modules | Mac | only `propext`, `Classical.choice`, `Quot.sound` (`cert/sanity_axiom_audit.txt`) |
-| `cert/check_no_sorry.py --lean --tests`: the root import closure, the negative tests and the sanity modules have no `sorry`, `native_decide`, extra axiom, kernel switch or metaprogramming; every other committed module is listed and classified | the sources | Mac | OK |
+| `cert/check_no_sorry.py --lean --tests`: the root import closure, the negative tests and the sanity modules have no `sorry`, `native_decide`, extra axiom, kernel switch or metaprogramming; every other committed module is listed and classified | the sources | Mac; for v1.1.0, Mac and Linux | OK |
 | negative tests: deliberately wrong certificates are rejected (`lean/Hilbert16/Tests/`) | the library | Mac | done: cycles 1–3 (`NegativeC123`) and cycle 4 (`NegativeC4`) |
 | `con-ron`, `con-leche` (`--verified`) | final export | Mac and Linux | **accepted**, 87 000 declarations. On Linux, con-ron ran alone with `--jobs=1`; con-leche ran on a separate cloud machine, on the export downloaded from Zenodo |
 | `nanoda` (axiom whitelist enforced) | final export | Mac and Linux | **accepted**, rc 0, 88 981 declarations by its own count on both |
@@ -291,6 +299,12 @@ Five exports were checked. A verdict counts for a theorem only on an export that
 | `con-ron`, `con-leche` (`--verified`) | cycle-4 corollaries export | Mac | **accepted**, 61 117 declarations, rc 0 |
 | controls: `sorryAx` and a wrong proof are refused by `con-ron`, `con-leche`, `nanoda` and `lake check`; `leanchecker`, `leanchecker-paranoid` and `lean4lean` accept `sorryAx` | small control exports | Mac and Linux | done |
 | Comparator controls (`cert/negctl/toy/` and two altered challenges): the correct toy solution is accepted; the toy solutions with `sorry` and with an extra axiom are refused at the axiom check; the toy solution of a different statement is refused at statement comparison; the real solution against a challenge with a changed ε (`neg_eps`) and against one claiming 5 instead of 4 (`neg_five`) is refused at statement comparison | toy exports; solution export | Linux, sandboxed | done: all six as expected, recorded with hashes |
+| `lake build` of both default targets, `Hilbert16` and `Hilbert16Robust` (v1.1.0) | the library | Mac (clean build, 590 modules) and Linux (from scratch, 599 modules) | all OK |
+| `cert/check_new_modules.sh`: each of the 23 v1.1.0 modules compiled with `-DwarningAsError=true` | the v1.1.0 modules | Mac | "ALL 23 OK" |
+| `#print axioms` of the 26 v1.1.0 theorems (`cert/robust_axiom_audit.lean`) | the v1.1.0 modules | Mac | only `propext`, `Classical.choice`, `Quot.sound` (`cert/robust_axiom_audit.txt`) |
+| `cert/check_robust_frozen.py`: the two target files, fixed before their proofs, and the five control and mutant files match their frozen copies | the v1.1.0 sources | Mac | all seven identical |
+| `con-ron`, `con-leche` (`--verified`), `nanoda`, `leanchecker`, `leanchecker-paranoid`, `lean4lean` | robust export | Mac | **accepted**, rc 0 for all six; 87 639 declarations by `con-ron` and `con-leche` |
+| sandboxed `lake check --from-export` | robust export | Linux | **accepted**, rc 0, `sandboxed=True` |
 | **qualified human review** of the definitions (`Basic.lean`) and of the final statements | | | **pending** |
 
 </details>
@@ -303,6 +317,8 @@ In summary:
 - All three final theorems were accepted on the solution export by Comparator on Linux, against
   both challenges, and by `con-ron`, `con-leche` and `nanoda` on the Mac.
 - The 19 sanity theorems were accepted on the sanity export by `nanoda` and `con-leche` on the Mac.
+- The 26 theorems of v1.1.0 (`cert/robust_names.txt`) were accepted on the robust export by the six
+  external checkers on the Mac and by sandboxed `lake check` on Linux.
 
 **Arithmetic.** The checkers use three independent implementations of large-number arithmetic:
 - GMP, through the Lean runtime;
@@ -381,9 +397,12 @@ lake build Hilbert16                    # heavy: hours, several GB per process (
 lake env lean Hilbert16/AxiomAuditMain.lean
 lake build Hilbert16.Sanity.Definitions Hilbert16.Sanity.YuZengExplicit Hilbert16.Sanity.OneCycle
 lake env lean ../cert/sanity_axiom_audit.lean
+lake build Hilbert16Robust              # v1.1.0: other definitions, controls and mutants
+lake env lean ../cert/robust_axiom_audit.lean
 lake build Hilbert16.Tests.NegativeC123 Hilbert16.Tests.NegativeC4   # needed by --tests below
 cd .. && python3 cert/check_no_sorry.py --lean --tests
 python3 cert/check_sanity_frozen.py
+python3 cert/check_robust_frozen.py
 # export and independent kernels
 cd lean && lake env leanexport Hilbert16.YuZengFinal -- four_le_hilbertNumber_two > final.ndjson
 shasum -a 256 final.ndjson
@@ -391,6 +410,8 @@ python3 ../cert/ndjson_axioms.py final.ndjson --allow propext,Classical.choice,Q
 ~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron --verified --jobs=8 final.ndjson
 ~/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-leche --verified --jobs=8 final.ndjson
 lake check --from-export final.ndjson   # Linux only (needs bwrap)
+lake env leanexport Hilbert16Robust -- $(cat ../cert/robust_names.txt) > robust.ndjson   # bash
+# the same checks on robust.ndjson; its SHA-256 is fb69941fbc1b3ebfd52ebaeb29036f49bf00ee7d6595e704f55e8c233f1f4747 (notes/VERIFICATION.md, section 17)
 ```
 
 </details>
